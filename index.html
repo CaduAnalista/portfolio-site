@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Chames</title>
+<meta name="description" content="Carlos Chames: analista, desenvolvedor e gestor. Transformo processos bagunçados em dados claros e decisões seguras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE profissional e próximo: organizado, analítico, confiável
+   IDEA o prisma: o caos entra, vira várias visões e sai como uma direção laranja
+   PICTURE luz bagunçada atravessando um prisma de vidro e saindo como seta laranja, com um painel ao lado
+   COLOUR branco puro, grafite, laranja da seta (#FF8A2B fill / #D45A00 texto), névoa quente
+   TYPE Inter Tight (títulos) + Inter (texto)
+   LAYOUT título em cima à esquerda com figuras, prisma em faixa larga; no celular empilha título, prisma, botões */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1115);--bg2:light-dark(#f6f5f3,#161920);--ink:light-dark(#14161b,#f1f0ee);--mut:light-dark(#5b6170,#a3a9b6);
+--line:light-dark(#e6e4e0,#272b34);--or:#ff8a2b;--ort:light-dark(#c25200,#ff9a45);--orbg:light-dark(#fff1e5,#2a1a0c);--card:light-dark(#ffffff,#171a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,62px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--bg2)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.sec-h{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px);max-width:760px}
+/* navegação */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px "Inter Tight",sans-serif;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--or)}
+.btn.sec{border-color:var(--line);background:var(--card);color:var(--ink)}
+.btn.sec:hover{border-color:var(--or)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* abertura */
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mut);margin-bottom:18px}
+.tag i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px color-mix(in srgb,#22c55e 22%,transparent)}
+.hero h1 span{color:var(--ort)}
+.hero .lead{margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:16px 14px 4px 0}
+.facts b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.facts small{color:var(--mut);font-size:14px}
+.stage{position:relative;margin-top:clamp(28px,4vw,48px);height:clamp(280px,34vw,420px);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.lbl{position:absolute;font-size:14px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.l1{left:4%;top:9%}.l2{left:50%;top:7%;transform:translateX(-50%)}.l3{right:4%;top:9%;color:var(--ort);border-color:color-mix(in srgb,var(--or) 45%,var(--line))}
+.beam{stroke-dasharray:10 14;animation:flow 2.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.arrow-out{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.82}}
+/* papéis */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:12px;align-content:start;transition:transform .35s,border-color .35s,box-shadow .35s}
+.role:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--or) 50%,var(--line));box-shadow:0 22px 40px -28px color-mix(in srgb,var(--or) 70%,transparent)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--orbg);display:grid;place-items:center}
+.ico svg{width:26px;height:26px;stroke:var(--ort);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role p{color:var(--mut)}
+.role ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.role li{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--bg2)}
+/* casos */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:18px;align-content:start}
+.case-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chip{font-size:14px;font-weight:600;color:var(--ort);background:var(--orbg);padding:6px 12px;border-radius:999px}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.steps b{font-size:14px;color:var(--mut);font-weight:600}
+.steps li:last-child b{color:var(--ort)}
+/* prisma */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.mods div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:15px}
+.mods div b{display:block;font-weight:600}
+.mods div span{color:var(--mut);font-size:14px}
+.screen{background:#0b1020;border-radius:22px;padding:14px;box-shadow:0 40px 80px -40px rgba(20,22,27,.55);color:#eaf0ff;transform:perspective(1400px) rotateY(-5deg) rotateX(2deg);transition:transform .6s}
+.screen:hover{transform:none}
+.bar{display:flex;gap:6px;padding:4px 6px 12px}.bar i{width:10px;height:10px;border-radius:50%;background:#2a3352}
+.dash{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;min-height:330px}
+.side{background:#121a33;border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;font-size:13px;color:#9db0cf}
+.side span{padding:7px 9px;border-radius:8px}.side .on{background:rgba(255,138,43,.16);color:#ffb37a}
+.main{display:grid;gap:12px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#121a33;border-radius:12px;padding:10px 12px}
+.kpi small{display:block;color:#9db0cf;font-size:13px}.kpi b{font:700 22px "Inter Tight",sans-serif}
+.kpi .up{color:#4ade80;font-size:13px}
+.chart{background:#121a33;border-radius:12px;padding:12px;height:150px;position:relative}
+.chart svg{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.rows{display:grid;gap:7px;background:#121a33;border-radius:12px;padding:12px;font-size:13px}
+.rows div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.rows u{display:block;height:8px;border-radius:9px;background:#2f6bff;text-decoration:none}
+.rows em{font-style:normal;text-align:right;color:#9db0cf}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+/* trajetória */
+.tl-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--or),var(--line))}
+.tl li{position:relative;padding:0 0 28px 44px;display:grid;gap:6px}
+.tl li::before{content:"";position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.tl li.now::before{background:var(--or);box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 22%,transparent)}
+.tl small{color:var(--ort);font-weight:600;font-size:14px}
+.tl p{color:var(--mut)}
+.skills{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:18px;align-content:start}
+.skills header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.skills header span{font-size:14px;color:var(--mut)}
+.sk{display:grid;gap:7px}
+.sk div{display:flex;justify-content:space-between;font-size:15px}
+.sk div b{font-weight:600}.sk div span{color:var(--mut);white-space:nowrap}
+.meter{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden;display:flex;gap:3px}
+.meter i{flex:1;background:var(--line);border-radius:3px;transition:background .5s}
+.meter i.f{background:var(--or)}
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.chan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.chan a{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--card);transition:border-color .25s,transform .25s}
+.chan a:hover{border-color:var(--or);transform:translateY(-2px)}
+.chan svg{width:22px;height:22px;flex:none;stroke:var(--ort);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chan b{display:block;font-size:15px}.chan span{font-size:13px;color:var(--mut)}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ok{display:none;padding:14px;border-radius:12px;background:var(--orbg);font-size:15px}
+.ok.show{display:block}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero-top,.proj,.tl-grid,.contact{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:minmax(0,1fr)}.screen{transform:none}}
+@media(max-width:720px){.cases{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.l2{display:none}.dash{grid-template-columns:minmax(0,1fr)}.side{display:none}.mods,.chan,.two{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:4px}.facts b{font-size:24px}.kpi b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#topo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 26 24H2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 14h11l-3-3m3 3-3 3" fill="none" stroke="#ff8a2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Carlos Chames</a>
+  <div class="links"><a href="#atuacao">Atuação</a><a href="#casos">Na prática</a><a href="#prisma">PRISMA</a><a href="#trajetoria">Trajetória</a></div>
+  <a class="btn pri" href="#contato">Vamos conversar</a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+  <div class="hero-top">
+    <div>
+      <div class="tag"><i></i>Disponível para novos projetos</div>
+      <h1>Eu organizo o caos e transformo dados em <span>decisões</span>.</h1>
+      <p class="lead">Sou Carlos, analista, desenvolvedor e gestor. Mapeio processos, enxergo os riscos e construo painéis que mostram ao gestor, de forma clara, onde agir primeiro.</p>
+      <div class="cta"><a class="btn pri" href="#contato">Quero um painel para minha equipe</a><a class="btn sec" href="#prisma">Ver o PRISMA</a></div>
+    </div>
+    <div class="facts" aria-label="Resumo">
+      <div><b>27</b><small>anos</small></div>
+      <div><b>4</b><small>cursos de gestão</small></div>
+      <div><b>3</b><small>papéis em um</small></div>
+    </div>
+  </div>
+  <div class="stage" aria-label="Ilustração: informações desencontradas entram em um prisma e saem como uma seta laranja">
+    <svg id="prism" role="img"></svg>
+    <span class="lbl l1">Planilhas soltas, setores e prazos</span>
+    <span class="lbl l2">Análise, processo e risco</span>
+    <span class="lbl l3">Uma direção clara</span>
+  </div>
+</div></header>
+
+<section class="band" id="atuacao"><div class="wrap">
+  <div class="sec-h"><h2>Três papéis, um mesmo objetivo: fazer a operação andar.</h2><p class="lead">Eu não paro no diagnóstico. Analiso, construo a ferramenta e acompanho a equipe até ela virar rotina.</p></div>
+  <div class="roles">
+    <article class="role"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Analista</h3><p>Leio planilhas, relatórios e indicadores para achar o que está travando o resultado. A graduação em Ciência de Dados e IA me dá o método para encontrar padrões e prever problemas.</p><ul><li>Indicadores</li><li>Metas</li><li>Análise de dados</li></ul></article>
+    <article class="role"><div class="ico"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m13.5 5-3 14"/></svg></div><h3>Desenvolvedor</h3><p>Transformo a análise em ferramenta: painéis web, kanbans e alertas de prazo, com login seguro e banco de dados protegido.</p><ul><li>HTML, CSS e JS</li><li>Supabase</li><li>Dashboards</li></ul></article>
+    <article class="role"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14.8c1.7.7 2.7 2.4 3 5.2"/></svg></div><h3>Gestor</h3><p>Alinho setores, defino responsáveis e prazos e conduzo conversas difíceis até virarem um plano que todos assinam embaixo.</p><ul><li>Processos</li><li>Riscos</li><li>Pessoas</li></ul></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="casos"><div class="wrap">
+  <div class="sec-h"><h2>Minhas formações, aplicadas no dia a dia</h2><p class="lead">Cada curso virou prática. Estes são exemplos reais de como uso cada um, todos tirados da construção do PRISMA.</p></div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<section class="band" id="prisma"><div class="wrap proj">
+  <div>
+    <div class="sec-h" style="margin-bottom:0"><span class="chip" style="justify-self:start">Projeto em destaque</span><h2>PRISMA: a gestão inteira em um só painel</h2><p class="lead">Criei o PRISMA do zero para uma empresa com vários setores que dependia de planilhas soltas. Hoje ele reúne metas, atendimentos, prazos e reuniões em um único lugar, com acesso por setor.</p></div>
+    <div class="mods" id="mods"></div>
+  </div>
+  <div>
+    <div class="screen" aria-label="Ilustração de um painel do PRISMA com dados fictícios">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="dash">
+        <div class="side"><span class="on">Meta</span><span>Gestão</span><span>Relacionamento</span><span>Saúde</span><span>Vidas</span><span>Reunião</span><span>Configurações</span></div>
+        <div class="main">
+          <div class="kpis"><div class="kpi"><small>Meta do mês</small><b>87%</b> <span class="up">▲ 6 p.p.</span></div><div class="kpi"><small>No prazo</small><b>412</b></div><div class="kpi"><small>Atrasados</small><b style="color:#f87171">9</b></div></div>
+          <div class="chart"><svg id="spark" aria-hidden="true"></svg></div>
+          <div class="rows" id="rows"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Ilustração com números fictícios. O sistema real não expõe dados de pessoas.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="trajetoria"><div class="wrap tl-grid">
+  <div>
+    <div class="sec-h"><h2>Trajetória</h2><p class="lead">Comecei pela gestão, fui para os dados e hoje junto as duas coisas com tecnologia.</p></div>
+    <ol class="tl">
+      <li><small>Base em gestão</small><h3>Gestão de Riscos e Gestão de Processos</h3><p>Aprendi a mapear um fluxo de ponta a ponta e a perguntar sempre: o que pode dar errado aqui?</p></li>
+      <li><small>Base em gestão</small><h3>Gestão Organizacional e Gestão de Conflitos</h3><p>Estrutura, papéis e conversas difíceis: o lado humano que faz um processo funcionar de verdade.</p></li>
+      <li><small>Em construção</small><h3>PRISMA, painel de gestão</h3><p>Primeiro grande projeto unindo tudo: análise, código, segurança e implantação com as equipes.</p></li>
+      <li class="now"><small>Agora</small><h3>Ciência de Dados e Inteligência Artificial</h3><p>Graduação no 2º período. Estatística, modelagem de dados e IA para levar os painéis do "o que aconteceu" ao "o que vai acontecer".</p></li>
+    </ol>
+  </div>
+  <div class="skills" aria-label="Níveis de habilidade">
+    <header><h3>Ficha de habilidades</h3><span>nível de 1 a 10</span></header>
+    <div id="skills" style="display:grid;gap:16px"></div>
+  </div>
+</div></section>
+
+<section class="band" id="contato"><div class="wrap contact">
+  <div>
+    <div class="sec-h"><h2>Sua equipe ainda decide no escuro?</h2><p class="lead">Me conte como funciona hoje. Em uma conversa rápida eu mostro onde um painel ou um processo bem desenhado faz diferença.</p></div>
+    <div class="chan" id="chan"></div>
+  </div>
+  <form id="form" novalidate>
+    <div class="two"><label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" required></label><label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization"></label></div>
+    <label for="assunto">O que você precisa?<select id="assunto" name="assunto"><option>Painel de indicadores</option><option>Organizar processos</option><option>Análise de riscos</option><option>Outro assunto</option></select></label>
+    <label for="msg">Mensagem<textarea id="msg" name="msg" placeholder="Ex.: temos 5 setores e cada um controla os prazos em uma planilha diferente." required></textarea></label>
+    <button class="btn pri" type="submit">Enviar mensagem</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Carlos Chames. Analista, desenvolvedor e gestor.</span><a href="#topo">Voltar ao topo</a></div></footer>
+
+<script>
+{
+const cases=[
+ {t:"Gestão de riscos",c:"Proteção de dados",p:"Um sistema com informações de pessoas pode vazar dados sem ninguém perceber.",f:"Tirei do sistema os dados pessoais que não eram necessários, liguei regras de acesso no banco e criei travas que barram a publicação de dados sensíveis.",r:"Cada setor vê só o que precisa, e um erro de publicação é bloqueado antes de chegar ao ar."},
+ {t:"Gestão de processos",c:"Fluxo de atendimento",p:"Os protocolos andavam por planilhas, sem etapa clara nem dono, e os prazos estouravam em silêncio.",f:"Desenhei o fluxo em um kanban por setor, com responsável, histórico e alerta de prazo em quatro níveis: no prazo, vence amanhã, vence hoje e atrasado.",r:"O atraso aparece antes de acontecer, e o gestor sabe com quem falar."},
+ {t:"Gestão organizacional",c:"Estrutura por áreas",p:"Muitas telas e setores misturados deixavam o sistema confuso para quem chegava.",f:"Reorganizei tudo em áreas (Meta, Gestão, Relacionamento, Saúde, Vidas, Reunião e Configurações), com permissões por setor e um roteiro para incluir setores novos.",r:"Cada pessoa abre o sistema e vai direto ao que é dela."},
+ {t:"Gestão de conflitos",c:"Reunião que decide",p:"Reuniões entre setores viravam disputa de prioridades e terminavam sem dono para nada.",f:"Criei um formulário de reunião com até três assuntos por setor e plano de ação no formato 5W2H: o quê, por quê, onde, quando, quem, como e quanto.",r:"A conversa sai do 'culpa de quem' e vai para 'quem faz o quê até quando'."}
+];
+document.getElementById('cases').innerHTML=cases.map(x=>`<article class="case"><div class="case-h"><h3>${x.t}</h3><span class="chip">${x.c}</span></div><ul class="steps"><li><b>Situação</b><p>${x.p}</p></li><li><b>O que fiz</b><p>${x.f}</p></li><li><b>Resultado</b><p>${x.r}</p></li></ul></article>`).join('');
+
+const mods=[["Metas do mês","Bom, atenção e risco"],["CRM em kanban","Etapas, donos e histórico"],["Alertas de prazo","Antes do atraso"],["Inteligência de rede","Reclamações e volume"],["Geolocalização","Mapa de calor"],["Reuniões 5W2H","Assuntos por setor"]];
+document.getElementById('mods').innerHTML=mods.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+
+const rows=[["Setor A",92],["Setor B",78],["Setor C",64],["Setor D",51]];
+document.getElementById('rows').innerHTML=rows.map(r=>`<div><span>${r[0]}</span><u style="width:${r[1]}%"></u><em>${r[1]}%</em></div>`).join('');
+
+const skills=[["Análise de dados",7],["Gestão de processos",8],["Gestão de riscos",7],["Desenvolvimento web",7],["Mediação de conflitos",8],["Ciência de dados e IA",4]];
+document.getElementById('skills').innerHTML=skills.map(s=>`<div class="sk"><div><b>${s[0]}</b><span>nível ${s[1]}</span></div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${s[1]}" aria-label="${s[0]}">${Array.from({length:10},(_,i)=>`<i data-n="${i}"></i>`).join('')}</div></div>`).join('');
+const fill=()=>document.querySelectorAll('.sk').forEach((el,k)=>el.querySelectorAll('i').forEach((c,i)=>{setTimeout(()=>c.classList.toggle('f',i<skills[k][1]),i*60)}));
+fill();
+
+const ic={wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1-1.2 2 .9-.4 1.6c-3.6.4-7.6-3.6-7.2-7.2l1.6-.4.9 2Z"/>',ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/>',li:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.8 2.2 2.6V16"/>',em:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',gh:'<path d="M9 19c-4 1.3-4-2-5.5-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'};
+/* CONTATOS: troque só estes valores quando tiver os links definitivos */
+const CONTATO={
+ whatsapp:"5500000000000",            // DDI + DDD + número, só dígitos
+ linkedin:"https://www.linkedin.com/in/seu-perfil",
+ instagram:"https://www.instagram.com/seu-perfil",
+ email:"contato@seudominio.com.br",
+ github:"https://github.com/CaduAnalista"
+};
+const wa=t=>`https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(t)}`;
+const chans=[["wa","WhatsApp","Resposta mais rápida",wa("Olá, Carlos! Vi seu site e quero conversar sobre um projeto.")],["li","LinkedIn","Carreira e projetos",CONTATO.linkedin],["ig","Instagram","Bastidores",CONTATO.instagram],["em","E-mail",CONTATO.email,"mailto:"+CONTATO.email],["gh","GitHub","CaduAnalista",CONTATO.github]];
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+document.getElementById('chan').innerHTML=chans.map(c=>`<a href="${esc(c[3])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[c[0]]}</svg><span><b>${c[1]}</b><span>${c[2]}</span></span></a>`).join('');
+
+const f=document.getElementById('form'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const n=f.nome.value.trim(),m=f.msg.value.trim();ok.classList.add('show');
+ if(!n||!m){ok.textContent='Preencha seu nome e a mensagem, por favor.';return}
+ const txt=`Olá, Carlos! Sou ${n}${f.empresa.value.trim()?' da '+f.empresa.value.trim():''}.\nAssunto: ${f.assunto.value}\n\n${m}`;
+ ok.innerHTML='';const p=document.createElement('p');p.textContent=`Obrigado, ${n}! Escolha por onde enviar:`;
+ const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px';
+ [["Enviar pelo WhatsApp",wa(txt),"pri"],["Enviar por e-mail",`mailto:${CONTATO.email}?subject=${encodeURIComponent('Contato pelo site: '+f.assunto.value)}&body=${encodeURIComponent(txt)}`,"sec"]].forEach(([l,h,k])=>{const a=document.createElement('a');a.className='btn '+k;a.href=h;a.target='_blank';a.rel='noopener';a.textContent=l;row.append(a)});
+ ok.append(p,row);});
+
+const s=document.getElementById('prism'),sp=document.getElementById('spark');
+const drawPrism=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const cx=W*.5,cy=H*.58,r=Math.min(H*.42,W*.17);
+ const ax=cx,ay=cy-r,bx=cx-r*.95,by=cy+r*.62,dx=cx+r*.95;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let lines='';for(let i=0;i<9;i++){const y0=H*(.25+rnd()*.6),mx=W*(.12+rnd()*.15),my=H*(.2+rnd()*.7);lines+=`<path class="beam" d="M-10 ${y0} Q ${mx} ${my} ${bx+r*.48} ${cy+r*.05}" stroke="#9aa1ad" stroke-opacity="${.35+rnd()*.4}" stroke-width="${1.5+rnd()*1.5}" fill="none" style="animation-delay:-${(rnd()*2.6).toFixed(2)}s"/>`}
+ const sp2=['#2f6bff','#22d3ff','#2ee6c8','#ffc24a','#ff8a2b'];let fan='';sp2.forEach((c,i)=>{const t=(i-2)*r*.11;fan+=`<path d="M${cx+r*.35} ${cy-r*.05+t*.4} L${cx+r*1.6} ${cy-r*.05+t*1.4}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".9"/>`});
+ const ex=W-Math.max(40,W*.06),ey=cy-r*.05;
+ s.innerHTML=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#dfe3ea" stop-opacity=".55"/></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#ff8a2b"/></linearGradient></defs>
+ <ellipse cx="${cx}" cy="${by+14}" rx="${r*1.15}" ry="${r*.12}" fill="#14161b" opacity=".08"/>
+ ${lines}${fan}
+ <path class="arrow-out" d="M${cx+r*1.55} ${ey} L${ex-22} ${ey}" stroke="url(#go)" stroke-width="12" stroke-linecap="round"/>
+ <path class="arrow-out" d="M${ex-34} ${ey-22} L${ex} ${ey} L${ex-34} ${ey+22}" fill="none" stroke="#ff8a2b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M${ax} ${ay} L${dx} ${by} L${bx} ${by}Z" fill="url(#gl)" stroke="#c8cdd6" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M${ax} ${ay} L${cx+r*.18} ${by} L${bx} ${by}Z" fill="#14161b" opacity=".05"/>
+ <path d="M${ax} ${ay+6} L${dx-8} ${by-4}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`};
+const drawSpark=()=>{const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const d=[52,58,55,63,61,70,68,74,79,77,84,87];const x=i=>i*(W-8)/(d.length-1)+4,y=v=>H-6-(v-45)/(45)*(H-14);
+ const p=d.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+ sp.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a2b" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></linearGradient></defs><path d="${p} L${x(d.length-1)} ${H} L${x(0)} ${H}Z" fill="url(#ga)"/><path d="${p}" fill="none" stroke="#ff8a2b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(d.length-1)}" cy="${y(87)}" r="4.5" fill="#ff8a2b"/>`};
+const ro=new ResizeObserver(()=>{drawPrism();drawSpark()});ro.observe(s);ro.observe(sp);
+}
+</script>
+</body>
+</html>
