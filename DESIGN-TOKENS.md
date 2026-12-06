@@ -1,78 +1,68 @@
 # Design tokens: Carlos Porto
 
-Identidade visual do site. Tudo o que é cor, fonte, raio, sombra e movimento sai daqui.
+Identidade visual do site. Tudo o que é cor, fonte, raio e movimento sai daqui.
 Os mesmos valores estão como variáveis CSS no `:root` do `index.html`. Mudou aqui, muda lá.
 
-**Conceito:** vidro fosco claro (calma, clareza, organização) + tons de terra e floresta (solidez, crescimento, confiança). Um toque gamer sutil: rótulos em fonte mono, "fases" e barra de progresso tipo XP.
+**Conceito:** escuro quente e sofisticado (couro, café, bronze), com o verde floresta como destaque. Linhas finas, brilho dourado suave atrás do Carlos, títulos em serifa elegante.
+
+Versão atual: v4 "Bronze e Floresta" (06/12/2026), escolhida pelo Carlos.
 
 ## Cores
 
-Paleta v3 "Couro e Floresta" (escolhida pelo Carlos em 06/12/2026): tons fechados, marrom terra como cor principal e verde como destaque. Sem laranja, sem rosa, sem azul.
-
-### Base (fundo e superfícies)
+### Fundo
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#F5F1EB` | Fundo da página (off-white) |
-| `--mist-sand` | `#E9DAC6` | Névoa areia no fundo |
-| `--mist-sage` | `#D3E0D2` | Névoa sálvia (verde claro acinzentado) no fundo |
-| `--mist-latte` | `#E6DACB` | Névoa café com leite no fundo |
-| `--glass` | `rgba(255,255,255,.55)` | Header e superfícies de vidro |
-| `--glass-strong` | `rgba(255,255,255,.8)` | Botões secundários, ícones das redes |
-| `--glass-line` | `rgba(255,255,255,.9)` | Borda clara do vidro |
-| `--line` | `#E4DBCF` | Divisórias |
+| `--bg` | `#130F0C` | Fundo da página (quase preto, quente) |
+| `--bg-2` | `#1B1511` | Superfícies um pouco mais claras (seções futuras) |
+| Brilho de fundo | `radial-gradient(… rgba(120,78,42,.28) …)` | Luz quente do lado da foto |
+| Vinheta | `inset 0 0 180px rgba(0,0,0,.65)` | Escurece as bordas da tela |
+| Linhas diagonais | `rgba(201,154,106,.035)` a cada 120px | Textura sutil |
 
 ### Texto
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ink` | `#3A2618` | Texto principal (marrom escuro) |
-| `--ink-2` | `#5A4434` | Texto secundário |
-| `--muted` | `#7D6A5B` | Legendas |
+| `--ink` | `#F1E6D6` | Texto principal (creme) |
+| `--ink-2` | `#CDBFAE` | Texto secundário, menu |
+| `--muted` | `#9C8B78` | Legendas, etiquetas |
 
 ### Marca
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--brown` | `#7A4E2D` | **Principal.** Marrom couro: botão principal, monograma, rótulos mono, etiquetas |
-| `--brown-dark` | `#3A2618` | Marrom escuro de apoio |
-| `--brown-soft` | `#A88463` | Marrom claro para brilhos de fundo |
-| `--green` | `#2F5D46` | **Destaque.** Verde floresta: cargo digitando, brilho do anel, ponto do menu, foco |
-| `--green-soft` | `#6E9B7F` | Verde claro para orbes e brilhos |
-| `--olive` | `#5B5A36` | Meio-termo do gradiente |
-| `--grad` | `linear-gradient(100deg, #7A4E2D 0%, #5B5A36 50%, #2F5D46 100%)` | Sobrenome "Porto", anel do ciclo, palavras do ciclo na frente |
-| `--grad-warm` | `linear-gradient(135deg, #7A4E2D, #3A2618)` | Monograma CP, números das fases, hover das redes |
-| Botão principal | `linear-gradient(100deg, #7A4E2D, #5E3B22)` | "Vamos conversar" |
-| Status | `#3F8F5F` | Ponto "Disponível" |
+| `--bronze` | `#C49065` | **Principal.** Rótulos, menu ativo, ícones das redes, contorno do botão do topo |
+| `--bronze-dark` | `#8A5E3B` | Apoio |
+| `--brown` | `#7A4E2D` | Marrom couro (reserva para superfícies) |
+| Botão principal | `linear-gradient(100deg, #D2A273, #B07D52)` com texto `#1A120C` | "Vamos conversar" |
+| `--line` | `rgba(201,154,106,.18)` | Linhas finas, divisória do header, etiquetas |
+| `--line-strong` | `rgba(201,154,106,.38)` | Contornos de botões e ícones |
+| `--green` | `#2F5D46` | **Destaque (preenchimento).** Números das fases no anel |
+| `--green-text` | `#8CC0A0` | **Destaque (texto/brilho).** Cargo digitando, ponto do menu, "Disponível", ponto do logo |
+| `--grad` | `linear-gradient(100deg, #D9A877 0%, #B98A5E 45%, #8CC0A0 100%)` | "Porto", anel do ciclo, fases na frente do anel |
 
-**Regra de proporção:** 80% base clara, 15% texto marrom escuro, 5% marca. O foco da tela é a foto do Carlos; nada compete com ela (sem cartões flutuando em cima dele).
+**Proibido:** laranja vivo, rosa, lilás, azul, fundo claro no topo, esferas ou círculos decorativos atrás do Carlos.
 
-### Foto
-
-A foto é recortada, sem fundo e sem moldura (`assets/carlos-porto-recorte.webp`). Fica apoiada na base da tela, com sombra suave, brilho marrom e verde atrás, piso em perspectiva e orbes de vidro.
+**Proporção:** fundo escuro domina; bronze em detalhes; verde só como pontos de destaque. O foco é a foto do Carlos.
 
 ## Tipografia
 
-| Papel | Fonte | Peso | Tamanho |
-|---|---|---|---|
-| Títulos (`h1`, `h2`) | **Sora** | 700 | h1 `clamp(44px, 6.2vw, 84px)`, h2 `clamp(30px, 3.6vw, 46px)` |
-| Subtítulos (`h3`) | Sora | 600 | 20–24px |
-| Texto | **Inter** | 400/500 | 16–18px, altura de linha 1.6 |
-| Rótulos, números, "fases" | **JetBrains Mono** | 500 | 12–13px, caixa alta, espaçamento `.14em` |
-
-Carregadas do Google Fonts. Letter-spacing dos títulos: `-0.03em`.
+| Papel | Fonte | Estilo |
+|---|---|---|
+| Títulos (`h1`, `h2`) | **Cormorant Garamond** 500 | h1 `clamp(48px, min(6.6vw, 12vh), 104px)`; destaque em itálico ("Porto") |
+| Palavras do anel | Cormorant Garamond 500 | 19px (15px no celular) |
+| Texto | **Inter** 400/500/600 | 15–17.5px, altura de linha 1.6 |
+| Menu, botões, etiquetas | Inter 500/600 | 11.5–12.5px, CAIXA ALTA, espaçamento `.14em` |
+| Rótulos, cargo, números | **JetBrains Mono** 500 | 10.5–16px, CAIXA ALTA, espaçamento `.12–.2em` |
 
 ## Forma
 
-| Token | Valor |
+| Item | Valor |
 |---|---|
-| `--r-sm` | `12px` (chips, botões pequenos) |
-| `--r-md` | `20px` (cartões) |
-| `--r-lg` | `28px` (blocos grandes, header) |
-| `--r-pill` | `999px` (botões, pílulas) |
-| `--shadow` | `0 20px 50px -20px rgba(30,40,90,.25)` |
-| `--shadow-glow` | `0 10px 30px -8px rgba(255,106,26,.55)` (botão principal) |
-| `--blur` | `18px` (backdrop do vidro) |
+| Botões, etiquetas, menu mobile | Totalmente arredondados (`999px`) |
+| Logo "CP" | Serifa dentro de um círculo com contorno bronze e ponto verde |
+| Ícones das redes | Círculos com contorno bronze |
+| Linhas | 1px, bronze translúcido |
 
 ## Movimento
 
@@ -81,17 +71,22 @@ Carregadas do Google Fonts. Letter-spacing dos títulos: `-0.03em`.
 | `--ease` | `cubic-bezier(.22,1,.36,1)` | Tudo que entra ou muda |
 | `--t-fast` | `180ms` | Hover |
 | `--t-med` | `600ms` | Entrada de elementos |
-| Giro do ciclo | ~33s por volta | Anel da metodologia ao redor do Carlos |
+| Giro do anel | ~33s por volta | Fases da metodologia |
+| Brilho de fundo | 9s, respira | Luz atrás do Carlos |
 
-Animações são suaves e lentas (flutuar, girar devagar, barras de dashboard subindo). Com `prefers-reduced-motion`, tudo para e o conteúdo fica estático.
+Com `prefers-reduced-motion`, tudo para e o conteúdo fica estático.
+
+## Foto
+
+`assets/carlos-porto-recorte.webp`: recortada, sem fundo e sem moldura, apoiada na base da tela, com brilho dourado atrás, contorno de luz suave e sombra no chão.
 
 ## Layout do topo
 
-Header + hero ocupam exatamente uma tela (`100svh`), sem rolagem. Em telas baixas somem primeiro as etiquetas de formação e depois o parágrafo. No celular o texto fica em cima e a foto embaixo, ocupando o resto da tela.
+Header + hero ocupam exatamente uma tela (`100svh`), sem rolagem. Header sem caixa: só uma linha fina embaixo. Em telas baixas somem primeiro as etiquetas e depois o parágrafo. No celular o texto fica em cima e o Carlos embaixo.
 
-## Metodologia (ciclo 3D ao redor do Carlos)
+## Metodologia (anel na diagonal)
 
-Um anel inclinado em 3D gira na altura do meio do corpo: a metade de trás passa atrás da foto e a metade da frente passa na frente. As fases giram no anel (volta completa em ~33s):
+Um anel inclinado na diagonal (sobe da esquerda para a direita) atravessa o Carlos na altura do peito e ocupa boa parte da área da foto. A metade de trás passa atrás dele e a da frente passa na frente. Sem setas. As fases giram pelo anel:
 
 1. **Diagnóstico**: mapeamento, identificação, avaliação, indicadores
 2. **Estruturação**: processos, riscos, prioridades, plano
