@@ -30,15 +30,15 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 - Esquerda: "OLÁ, EU SOU", **Carlos *Porto*** (serifa, "Porto" em itálico com degradê bronze → verde), cargo digitando (Analista de Dados / Desenvolvedor / Gestor de Processos), frase para gestores, botões "Vamos conversar" (bronze) e "Ver projetos" (contorno).
 - **Ferramentas** abaixo dos botões: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
 - Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos e "Disponível para novos projetos".
-- Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões.
+- Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões. As fases ficam em CAIXA ALTA, andam em cima da linha do anel (o anel se ajusta ao tamanho da tela para elas caberem) e crescem quando vêm para a frente e diminuem quando vão para trás, com o degradê bronze → verde o tempo todo.
 
 ### Hero no celular (até 860px), ordem de leitura
 
 1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**.
-2. **Ferramentas em faixa** logo abaixo do cabeçalho, passando sozinhas da esquerda para a direita em loop lento (~38s). Com `prefers-reduced-motion`, param e dá para arrastar.
-3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta: "**Dashboards claros** para gestores **decidirem com segurança**."
-4. Foto menor (80% da área) com o anel.
-5. Depois da foto: botão **"Ver projetos →"** grande (contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
+2. **Ferramentas em faixa** logo abaixo do cabeçalho, **paradas**: o visitante arrasta com o dedo para ver as outras.
+3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
+4. Foto menor (80% da área), um pouco acima do rodapé da tela, com o anel.
+5. Depois da foto: botão **"Ver projetos →"** grande (60px de altura, contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
 
 No celular saem os botões "Vamos conversar" / "Ver projetos" do meio, as redes soltas e o "Disponível para novos projetos". No computador nada mudou.
 
