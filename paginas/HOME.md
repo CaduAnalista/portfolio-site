@@ -28,19 +28,19 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 ## Hero (pronto)
 
 - Esquerda: "OLÁ, EU SOU", **Carlos *Porto*** (serifa, "Porto" em itálico com degradê bronze → verde), cargo digitando (Analista de Dados / Desenvolvedor / Gestor de Processos), frase para gestores, botões "Vamos conversar" (bronze) e "Ver projetos" (contorno).
-- **Ferramentas** abaixo dos botões: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
-- Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos e "Disponível para novos projetos".
+- **Ferramentas** (computador): faixa logo abaixo da linha do cabeçalho, da largura da linha, com o rótulo "FERRAMENTAS" à esquerda (some entre 861 e 1180px) e as etiquetas distribuídas até a ponta. Saíram de baixo dos botões. Lista: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
+- Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos. O "Disponível para novos projetos" saiu (pedido do Carlos).
 - Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões. As fases ficam em CAIXA ALTA, andam em cima da linha do anel (o anel se ajusta ao tamanho da tela para elas caberem) e crescem quando vêm para a frente e diminuem quando vão para trás, com o degradê bronze → verde o tempo todo.
 
 ### Hero no celular (até 860px), ordem de leitura
 
-1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**.
+1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**. O menu abre **por cima do hero** (sem empurrar nada) e o resto da tela fica escurecido e desfocado; tocar no fundo fecha o menu.
 2. **Ferramentas em faixa** logo abaixo do cabeçalho, **paradas**: o visitante arrasta com o dedo para ver as outras.
 3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA, ocupando toda a largura: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
 4. Foto menor (80% da área), um pouco acima do rodapé da tela, com o anel. No celular o anel é um pouco menos inclinado e mais aberto, as etiquetas são menores, a da frente fica por cima das outras e cada fase some de leve ao passar pela lateral (onde passa de trás para a frente do Carlos), para não "pular" por cima do corpo.
 5. Depois da foto: botão **"Ver projetos →"** grande (60px de altura, contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
 
-No celular saem os botões "Vamos conversar" / "Ver projetos" do meio, as redes soltas e o "Disponível para novos projetos". No computador nada mudou.
+No celular saem os botões "Vamos conversar" / "Ver projetos" do meio e as redes soltas. No computador nada mudou.
 
 ## Ideias combinadas para depois
 

@@ -88,9 +88,6 @@ p{margin:0}
 .pitch strong{color:var(--ink);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3.4vh,32px)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(16px,3vh,28px)}
-.status{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--green-text);animation:ping 2.4s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(140,192,160,.45)}70%,100%{box-shadow:0 0 0 8px rgba(140,192,160,0)}}
 .social{display:flex;gap:10px}
 .social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--bronze);border:1px solid var(--line-strong);transition:transform var(--t-fast) var(--ease),color var(--t-fast),border-color var(--t-fast),background var(--t-fast)}
 .social a svg{width:16px;height:16px}
@@ -109,6 +106,17 @@ p{margin:0}
 .ticker-track{display:flex;width:max-content}
 .ticker .tags{flex-wrap:nowrap;padding-right:8px}
 .ticker .tags li{flex:none;font-size:12px;padding:6px 12px}
+.ticker-label{display:none}
+/* computador: ferramentas numa faixa logo abaixo da linha do cabeçalho, da largura da linha */
+@media (min-width:861px){
+  .ticker{display:block;width:100%;max-width:1280px;margin:0 auto;padding:12px max(4vw,16px) 0;overflow:visible;border:0;-webkit-mask-image:none;mask-image:none}
+  .ticker-track{width:100%;align-items:center;gap:20px}
+  .ticker-label{display:block;flex:none;color:var(--bronze);font-size:10.5px}
+  .ticker .tags{flex:1;justify-content:space-between;gap:8px;padding:0}
+  .ticker .tags li{font-size:12.5px;padding:7px 14px}
+  .hero .tech{display:none}
+}
+@media (min-width:861px) and (max-width:1180px){.ticker-label{display:none}.ticker .tags li{font-size:11.5px;padding:6px 10px}}
 .btn-wa{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;flex:none;color:#EAF4EE;background:var(--green);border-color:rgba(140,192,160,.55);box-shadow:0 10px 28px -12px rgba(140,192,160,.55)}
 .btn-wa svg{width:26px;height:26px}
 .btn-wa:hover{border-color:var(--green-text)}
@@ -159,6 +167,8 @@ p{margin:0}
   .top.open .bar{flex-wrap:wrap}
   /* menu aberto: abre por cima do hero, sem empurrar nada (a altura do cabeçalho fica travada pelo JS) */
   .top.open .bar{position:relative}
+  .top.open::after{content:"";position:fixed;inset:0;z-index:-2;background:rgba(10,8,6,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:dim var(--t-fast) var(--ease)} /* fundo some para o foco ir ao menu; tocar nele fecha */
+  @keyframes dim{from{opacity:0}}
   .top.open .bar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1*max(4vw,16px));right:calc(-1*max(4vw,16px));background:#16110D;border-bottom:1px solid var(--line-strong);box-shadow:0 24px 40px -12px rgba(0,0,0,.7)}
   .top.open .nav{display:flex;flex-direction:column;order:3;width:100%;margin:6px 0 0}
   .top.open .nav a{padding:14px 4px;font-size:13px}
@@ -175,7 +185,6 @@ p{margin:0}
   .role{font-size:12.5px}
   .pitch{font-size:13px;line-height:1.65;font-weight:500;letter-spacing:.06em;text-transform:uppercase;max-width:none}
   .pitch strong{color:var(--bronze)}
-  .status{display:none}
   .tech{margin-top:14px;gap:10px}
   .tech>.mono{display:none}
   .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
@@ -230,9 +239,10 @@ p{margin:0}
   </div>
 </header>
 
-<!-- Ferramentas em faixa para arrastar (só no celular; no computador ficam abaixo dos botões) -->
+<!-- Ferramentas: faixa logo abaixo do cabeçalho (no celular, arrasta com o dedo) -->
 <div class="ticker" aria-label="Ferramentas que uso">
   <div class="ticker-track">
+    <span class="mono ticker-label" aria-hidden="true">Ferramentas</span>
     <ul class="tags"><li><i aria-hidden="true"></i>Power BI</li><li>Excel Avançado</li><li>Python</li><li>Análise de Dados</li><li>HTML e CSS</li><li>Pacote Office</li><li>Bitrix</li><li>RD Station</li></ul>
   </div>
 </div>
@@ -266,7 +276,6 @@ p{margin:0}
         <a href="https://github.com/CaduAnalista" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
         <a href="#TODO-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
       </div>
-      <p class="status"><i aria-hidden="true"></i>Disponível para novos projetos</p>
     </div>
   </div>
 
@@ -362,6 +371,7 @@ function setMenu(o){
   mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');
 }
 mb.addEventListener('click',()=>setMenu(!top_.classList.contains('open')));
+top_.addEventListener('click',e=>{if(e.target===top_)setMenu(false)}); // toque no fundo escurecido
 top_.querySelectorAll('.nav a,.btn-top,.menu-social a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')){setMenu(false);mb.focus()}});
 addEventListener('resize',()=>{if(top_.classList.contains('open')&&innerWidth>860)setMenu(false)});
