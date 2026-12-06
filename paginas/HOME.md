@@ -34,9 +34,9 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 
 ### Hero no celular (até 860px), ordem de leitura
 
-1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**. O menu abre **por cima do hero** (sem empurrar nada) e o resto da tela fica escurecido e desfocado; tocar no fundo fecha o menu.
+1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**. O menu abre **por cima do hero** (sem empurrar nada): o painel nasce do ícone de três barras e se espalha em círculo, com brilho bronze em degradê, e os itens entram um a um; ao fechar, volta para o ícone. O resto da tela fica escurecido e desfocado; tocar no fundo fecha o menu.
 2. **Ferramentas em faixa** logo abaixo do cabeçalho, **paradas**: o visitante arrasta com o dedo para ver as outras.
-3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA, ocupando toda a largura: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
+3. Ao abrir o site, "Olá, eu sou", o nome e a frase aparecem **sendo digitados de cima para baixo** (cerca de 5 s) e depois ficam parados; o espaço fica reservado para a foto não pular. Com `prefers-reduced-motion`, aparecem prontos. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA, ocupando toda a largura: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
 4. Foto menor (80% da área), um pouco acima do rodapé da tela, com o anel. No celular o anel é um pouco menos inclinado e mais aberto, as etiquetas são menores, a da frente fica por cima das outras e cada fase some de leve ao passar pela lateral (onde passa de trás para a frente do Carlos), para não "pular" por cima do corpo.
 5. Depois da foto: botão **"Ver projetos →"** grande (60px de altura, contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
 
