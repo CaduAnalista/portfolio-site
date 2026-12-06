@@ -36,9 +36,9 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 
 1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**.
 2. **Ferramentas em faixa** logo abaixo do cabeçalho, passando sozinhas da esquerda para a direita em loop lento (~38s). Com `prefers-reduced-motion`, param e dá para arrastar.
-3. "Olá, eu sou", **Carlos *Porto***, cargo digitando e frase curta: "**Dashboards claros** para gestores **decidirem com segurança**."
-4. Foto com o anel.
-5. Depois da foto: "Ver projetos →" (link discreto, à esquerda) e **botão do WhatsApp "Fale comigo"** em destaque verde, no canto inferior direito.
+3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta: "**Dashboards claros** para gestores **decidirem com segurança**."
+4. Foto menor (80% da área) com o anel.
+5. Depois da foto: botão **"Ver projetos →"** grande (contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
 
 No celular saem os botões "Vamos conversar" / "Ver projetos" do meio, as redes soltas e o "Disponível para novos projetos". No computador nada mudou.
 
