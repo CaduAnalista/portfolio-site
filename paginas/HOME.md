@@ -1,0 +1,50 @@
+# Página Home: Carlos Porto
+
+Documento da página inicial (`index.html`). Leia junto com `DESIGN-TOKENS.md` (cores, fontes, movimento) e a skill `.claude/skills/identidade-carlos-porto/SKILL.md` (regras de identidade). Pendências gerais em `PENDENCIAS.md`.
+
+Site: https://caduanalista.github.io/portfolio-site/ (GitHub Pages, cada push na `main` publica).
+Repositório: github.com/CaduAnalista/portfolio-site. Pasta no PC do Carlos: `C:\Users\Pichau\OneDrive\Desktop\Portifólio-site` (rodar `git pull` depois de cada publicação).
+
+## Estrutura da Home
+
+| # | Bloco | Status |
+|---|---|---|
+| 1 | Cabeçalho | ✅ Pronto e aprovado (06/12/2026) |
+| 2 | Hero | ✅ Pronto e aprovado (06/12/2026) |
+| 3 | Seção 1 | ⏳ A definir com o Carlos |
+| 4 | Seção 2 | ⏳ A definir com o Carlos |
+| 5 | CTA | ⏳ A definir |
+| 6 | Footer | ⏳ A definir |
+
+Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:100svh;overflow:hidden}`). **Quando as seções entrarem, essa trava precisa sair**: o hero continua ocupando uma tela cheia (`min-height:100svh`) e o resto rola abaixo.
+
+## Cabeçalho (pronto)
+
+- Sem caixa, só uma linha fina de bronze embaixo.
+- Logo: "CP" em serifa dentro de um círculo com contorno bronze e ponto verde; ao lado "CARLOS PORTO" e "ANALISTA · DEV · GESTOR".
+- Menu em caixa alta: Início, Sobre, Serviços, Metodologia, Projetos, Contato (âncoras ainda sem destino).
+- Botão "Vamos conversar" com contorno bronze. No celular vira menu sanduíche.
+
+## Hero (pronto)
+
+- Esquerda: "OLÁ, EU SOU", **Carlos *Porto*** (serifa, "Porto" em itálico com degradê bronze → verde), cargo digitando (Analista de Dados / Desenvolvedor / Gestor de Processos), frase para gestores, botões "Vamos conversar" (bronze) e "Ver projetos" (contorno).
+- **Ferramentas** abaixo dos botões: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
+- Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos e "Disponível para novos projetos".
+- Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões.
+
+## Ideias combinadas para depois
+
+- **Ferramentas clicáveis com certificado:** cada etiqueta vira um botão; ao clicar, abre o certificado daquela ferramenta (modal). No futuro, manter só as melhores. Precisa dos arquivos dos certificados.
+- SQL entra quando o Carlos aprender. Cursos de gestão entram só depois de concluídos.
+- Formação (Administração de Empresas) vai para a seção Sobre.
+
+## O que o Carlos aprovou e o que não quer
+
+- Gostou: fundo escuro quente com bronze (referência "Leo Mercer"), serifa elegante, anel na diagonal, botões arredondados, verde como destaque.
+- Não quer: rosa, laranja vivo, azul, esferas de vidro, círculos atrás dele, cartões flutuando sobre a foto, setas no anel, rolagem no topo.
+
+## Como trabalhamos
+
+- Um bloco por vez. Mostrar print (computador e celular) antes de publicar; publicar só com o OK do Carlos.
+- Nunca publicar telefone, e-mail, idade ou cidade do currículo. Nunca inventar números, clientes ou depoimentos.
+- Esta conversa é só da Home. Assunto de outra página (ex.: Portfólio) vai para a conversa daquela página.
