@@ -157,9 +157,12 @@ p{margin:0}
   .menu-btn{display:grid}
   .nav,.top .btn-top{display:none}
   .top.open .bar{flex-wrap:wrap}
-  .top.open{background:rgba(19,15,12,.97)}
+  /* menu aberto: abre por cima do hero, sem empurrar nada (a altura do cabeçalho fica travada pelo JS) */
+  .top.open .bar{position:relative}
+  .top.open .bar::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1*max(4vw,16px));right:calc(-1*max(4vw,16px));background:#16110D;border-bottom:1px solid var(--line-strong);box-shadow:0 24px 40px -12px rgba(0,0,0,.7)}
   .top.open .nav{display:flex;flex-direction:column;order:3;width:100%;margin:6px 0 0}
   .top.open .nav a{padding:14px 4px;font-size:13px}
+  .top.open .nav a[aria-current]::after{position:static;display:inline-block;margin:0 0 2px 10px;vertical-align:middle}
   .top.open .btn-top{display:flex;order:5;width:100%;margin-bottom:12px}
   .top.open .menu-social{display:flex;order:4;width:100%;justify-content:center;padding:6px 0 14px}
   .ticker{display:block}
@@ -353,8 +356,15 @@ if(!still){let r=0,n=roles[0].length,del=true;
 
 // Menu mobile
 const top_=document.getElementById('top'),mb=top_.querySelector('.menu-btn');
-mb.addEventListener('click',()=>{const o=top_.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
-top_.querySelectorAll('.nav a,.btn-top').forEach(a=>a.addEventListener('click',()=>{top_.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+function setMenu(o){
+  if(o)top_.style.height=top_.offsetHeight+'px'; // trava a altura: o menu abre por cima do hero
+  top_.classList.toggle('open',o);if(!o)top_.style.height='';
+  mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');
+}
+mb.addEventListener('click',()=>setMenu(!top_.classList.contains('open')));
+top_.querySelectorAll('.nav a,.btn-top,.menu-social a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&top_.classList.contains('open')){setMenu(false);mb.focus()}});
+addEventListener('resize',()=>{if(top_.classList.contains('open')&&innerWidth>860)setMenu(false)});
 </script>
 </body>
 </html>
