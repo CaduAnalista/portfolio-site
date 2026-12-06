@@ -7,49 +7,51 @@ Os mesmos valores estão como variáveis CSS no `:root` do `index.html`. Mudou a
 
 ## Cores
 
+Paleta v2 (06/12/2026): menos rosa, mais laranja, azul, marrom e verde claro.
+
 ### Base (fundo e superfícies)
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#F3F4FA` | Fundo da página (branco gelo) |
-| `--mist-lilac` | `#DCD5F7` | Névoa lilás no fundo (manchas desfocadas) |
-| `--mist-blue` | `#CFE0FF` | Névoa azul no fundo |
-| `--mist-orange` | `#FFDCC6` | Névoa laranja, só um toque |
-| `--glass` | `rgba(255,255,255,.55)` | Cartões e header de vidro |
-| `--glass-strong` | `rgba(255,255,255,.78)` | Vidro mais opaco (menu aberto, cartões com texto longo) |
-| `--glass-line` | `rgba(255,255,255,.85)` | Borda clara do vidro |
-| `--line` | `#E2E4F0` | Divisórias |
+| `--bg` | `#F5F3EE` | Fundo da página (branco gelo levemente quente) |
+| `--mist-sand` | `#F3DEC6` | Névoa areia no fundo |
+| `--mist-blue` | `#D3E2FF` | Névoa azul no fundo |
+| `--mist-mint` | `#D6F0DF` | Névoa verde claro no fundo |
+| `--glass` | `rgba(255,255,255,.55)` | Header e superfícies de vidro |
+| `--glass-strong` | `rgba(255,255,255,.8)` | Botões secundários, ícones das redes |
+| `--glass-line` | `rgba(255,255,255,.9)` | Borda clara do vidro |
+| `--line` | `#E6E1D8` | Divisórias |
 
 ### Texto
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ink` | `#0E1430` | Texto principal (azul marinho quase preto) |
-| `--ink-2` | `#3A4266` | Texto secundário |
-| `--muted` | `#626A8C` | Legendas, rótulos |
+| `--ink` | `#12182F` | Texto principal (azul marinho quase preto) |
+| `--ink-2` | `#3B4160` | Texto secundário |
+| `--muted` | `#67708C` | Legendas |
 
-### Destaque (o "bum")
-
-| Token | Valor | Uso |
-|---|---|---|
-| `--orange` | `#FF6A1A` | Laranja vivo: preenchimentos, brilhos, pontos |
-| `--orange-text` | `#C2410C` | Laranja para texto em fundo claro (contraste AA) |
-| `--blue` | `#2F6BFF` | Azul elétrico: preenchimentos, brilhos, linhas |
-| `--blue-text` | `#1D4ED8` | Azul para texto em fundo claro (contraste AA) |
-| `--grad` | `linear-gradient(100deg, #FF6A1A 0%, #FF3D7F 48%, #2F6BFF 100%)` | Gradiente da marca: títulos de destaque, botão principal, anel |
-| `--success` | `#16A34A` | Status "disponível" |
-
-**Regra do gradiente:** ele passa por um rosa quente no meio (`#FF3D7F`) para não ficar acinzentado na transição laranja → azul. Se preferir direto, troque o meio por nada: `linear-gradient(100deg in oklch, #FF6A1A, #2F6BFF)`.
-
-**Regra de proporção:** 80% base clara, 15% texto marinho, 5% destaque. O gradiente aparece em poucos lugares por tela (nome, botão principal, anel, um detalhe). Se tudo brilha, nada brilha.
-
-### Moldura da foto
+### Destaque
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--photo-bg` | `#0B0B0E` | Interior da moldura (casa com o fundo escuro da foto) |
+| `--orange` | `#FF6A1A` | Laranja vivo: botão principal, setas, brilhos |
+| `--orange-text` | `#C2410C` | Laranja para texto pequeno em fundo claro |
+| `--amber` | `#F5A524` | Âmbar, ponte entre laranja e verde |
+| `--brown` | `#7A4A2A` | Marrom: rótulos mono, etiquetas, monograma |
+| `--green` | `#7ED9A0` | Verde claro: brilhos, orbes, detalhes |
+| `--green-text` | `#15803D` | Verde para texto |
+| `--blue` | `#2F6BFF` | Azul elétrico |
+| `--blue-text` | `#1D4ED8` | Azul para texto (cargo digitando) |
+| `--grad` | `linear-gradient(100deg, #FF6A1A 0%, #F5A524 38%, #5CC8A0 68%, #2F6BFF 100%)` | Gradiente da marca: sobrenome "Porto", anel do ciclo, palavras em destaque |
+| `--grad-warm` | `linear-gradient(135deg, #FF6A1A, #7A4A2A)` | Laranja → marrom: monograma CP, números das fases, hover das redes |
 
-A foto tem fundo escuro. Em vez de recortar, ela fica dentro de uma moldura em arco escura com borda em gradiente, como uma "tela" ou "portal" sobre o vidro claro. O contraste claro/escuro vira ponto focal.
+**Sem rosa.** O gradiente vai do laranja ao azul passando por âmbar e verde claro.
+
+**Regra de proporção:** 80% base clara, 15% texto marinho, 5% destaque. O foco da tela é a foto do Carlos; nada compete com ela (sem cartões flutuando em cima dele).
+
+### Foto
+
+A foto é recortada, sem fundo e sem moldura (`assets/carlos-porto-recorte.webp`). Fica apoiada na base da tela, com sombra suave, brilho laranja/azul/verde atrás, piso em perspectiva e orbes de vidro.
 
 ## Tipografia
 
@@ -81,11 +83,17 @@ Carregadas do Google Fonts. Letter-spacing dos títulos: `-0.03em`.
 | `--ease` | `cubic-bezier(.22,1,.36,1)` | Tudo que entra ou muda |
 | `--t-fast` | `180ms` | Hover |
 | `--t-med` | `600ms` | Entrada de elementos |
-| Ciclo de etapa | `3200ms` | Tempo de cada fase no anel da metodologia |
+| Giro do ciclo | ~33s por volta | Anel da metodologia ao redor do Carlos |
 
 Animações são suaves e lentas (flutuar, girar devagar, barras de dashboard subindo). Com `prefers-reduced-motion`, tudo para e o conteúdo fica estático.
 
-## Metodologia (anel do hero)
+## Layout do topo
+
+Header + hero ocupam exatamente uma tela (`100svh`), sem rolagem. Em telas baixas somem primeiro as etiquetas de formação e depois o parágrafo. No celular o texto fica em cima e a foto embaixo, ocupando o resto da tela.
+
+## Metodologia (ciclo 3D ao redor do Carlos)
+
+Um anel inclinado em 3D gira na altura do meio do corpo: a metade de trás passa atrás da foto e a metade da frente passa na frente, com setas mostrando que é um ciclo. As fases giram no anel (volta completa em ~33s):
 
 1. **Diagnóstico**: mapeamento, identificação, avaliação, indicadores
 2. **Estruturação**: processos, riscos, prioridades, plano
