@@ -32,6 +32,16 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 - Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos e "Disponível para novos projetos".
 - Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões.
 
+### Hero no celular (até 860px), ordem de leitura
+
+1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**.
+2. **Ferramentas em faixa** logo abaixo do cabeçalho, passando sozinhas da esquerda para a direita em loop lento (~38s). Com `prefers-reduced-motion`, param e dá para arrastar.
+3. "Olá, eu sou", **Carlos *Porto***, cargo digitando e frase curta: "**Dashboards claros** para gestores **decidirem com segurança**."
+4. Foto com o anel.
+5. Depois da foto: "Ver projetos →" (link discreto, à esquerda) e **botão do WhatsApp "Fale comigo"** em destaque verde, no canto inferior direito.
+
+No celular saem os botões "Vamos conversar" / "Ver projetos" do meio, as redes soltas e o "Disponível para novos projetos". No computador nada mudou.
+
 ## Ideias combinadas para depois
 
 - **Ferramentas clicáveis com certificado:** cada etiqueta vira um botão; ao clicar, abre o certificado daquela ferramenta (modal). No futuro, manter só as melhores. Precisa dos arquivos dos certificados.

@@ -102,6 +102,22 @@ p{margin:0}
 .tags li:hover{border-color:var(--bronze);color:var(--ink)}
 .tags li i{width:6px;height:6px;border-radius:50%;background:var(--green-text);box-shadow:0 0 8px rgba(140,192,160,.7)}
 
+/* só no celular (ver @media max-width:860px) */
+.ticker,.m-actions,.menu-social,.pitch-short{display:none}
+.ticker{position:relative;z-index:2;flex:none;overflow:hidden;padding:10px 0;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 38s linear infinite}
+.ticker .tags{flex-wrap:nowrap;padding-right:8px}
+.ticker .tags li{flex:none;font-size:12px;padding:6px 12px}
+@keyframes ticker{from{transform:translateX(-50%)}to{transform:translateX(0)}} /* anda da esquerda para a direita */
+.btn-wa{color:#EAF4EE;background:var(--green);border-color:rgba(140,192,160,.55);box-shadow:0 10px 28px -12px rgba(140,192,160,.55)}
+.btn-wa svg{width:20px;height:20px}
+.btn-wa:hover{border-color:var(--green-text)}
+.btn-wa:hover svg{transform:none}
+.m-actions{grid-column:1;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.link-proj{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding:12px 2px;border-bottom:1px solid var(--line-strong)}
+.link-proj:hover{color:var(--bronze);border-color:var(--bronze)}
+.link-proj svg{width:14px;height:14px}
+
 /* ===== CENA 3D ===== */
 .scene{position:relative;align-self:stretch;height:100%;min-height:0}
 .scene>*{position:absolute;pointer-events:none}
@@ -146,8 +162,13 @@ p{margin:0}
   .top.open{background:rgba(19,15,12,.97)}
   .top.open .nav{display:flex;flex-direction:column;order:3;width:100%;margin:6px 0 0}
   .top.open .nav a{padding:14px 4px;font-size:13px}
-  .top.open .btn-top{display:flex;order:4;width:100%;margin-bottom:8px}
-  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;align-items:stretch}
+  .top.open .btn-top{display:flex;order:5;width:100%;margin-bottom:12px}
+  .top.open .menu-social{display:flex;order:4;width:100%;justify-content:center;padding:6px 0 14px}
+  .ticker{display:block}
+  .hero .tech,.hero .cta,.hero .meta,.pitch-long{display:none}
+  .pitch-short{display:inline}
+  .m-actions{display:flex}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:0;align-items:stretch}
   .copy{padding-block:clamp(16px,2.8vh,30px) 0}
   .hero h1{font-size:clamp(44px,min(13vw,8vh),72px)}
   .role{font-size:12.5px}
@@ -162,16 +183,17 @@ p{margin:0}
   .cta .btn{flex:1 1 0;min-height:44px;padding:0 12px;font-size:11.5px}
   .meta{margin-top:clamp(12px,2vh,18px)}
   .scene{min-height:200px}
-  .me{height:94%}
+  .me{height:94%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
   .word{font-size:15px;padding:3px 10px 3px 3px;gap:6px}
   .word b{width:22px;height:22px;font-size:9.5px}
 }
-@media (max-width:860px) and (max-height:760px){.pitch{display:none}}
+@media (max-width:860px) and (max-height:600px){.pitch{display:none}}
 @media (max-width:420px){.brand small{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}.me.rise{transform:translateX(-50%)}
   .dust i{opacity:.5}
+  .ticker{overflow-x:auto}.ticker-track{transform:none}
 }
 </style>
 </head>
@@ -196,9 +218,22 @@ p{margin:0}
     <a class="btn btn-main btn-top" href="#contato">Vamos conversar
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
+    <div class="social menu-social" aria-label="Redes sociais">
+      <a href="#TODO-instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://github.com/CaduAnalista" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+      <a href="#TODO-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
+    </div>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
+
+<!-- Ferramentas em faixa rolando (só no celular; no computador ficam abaixo dos botões) -->
+<div class="ticker" aria-label="Ferramentas que uso">
+  <div class="ticker-track">
+    <ul class="tags"><li><i aria-hidden="true"></i>Power BI</li><li>Excel Avançado</li><li>Python</li><li>Análise de Dados</li><li>HTML e CSS</li><li>Pacote Office</li><li>Bitrix</li><li>RD Station</li></ul>
+    <ul class="tags" aria-hidden="true"><li><i aria-hidden="true"></i>Power BI</li><li>Excel Avançado</li><li>Python</li><li>Análise de Dados</li><li>HTML e CSS</li><li>Pacote Office</li><li>Bitrix</li><li>RD Station</li></ul>
+  </div>
+</div>
 
 <!-- ===== HERO ===== -->
 <main class="hero shell" id="inicio" aria-labelledby="nome">
@@ -206,7 +241,7 @@ p{margin:0}
     <span class="hello mono rise">Olá, eu sou</span>
     <h1 id="nome" class="rise" style="animation-delay:.08s">Carlos <em class="grad-text">Porto</em></h1>
     <p class="role rise" style="animation-delay:.16s" aria-live="polite"><span class="typed">Analista de Dados</span><span class="caret" aria-hidden="true"></span></p>
-    <p class="pitch rise" style="animation-delay:.24s">Transformo processos confusos em <strong>dashboards claros</strong> e rotinas organizadas, para que gestores enxerguem o que está acontecendo e <strong>decidam com segurança</strong>.</p>
+    <p class="pitch rise" style="animation-delay:.24s"><span class="pitch-short"><strong>Dashboards claros</strong> para gestores <strong>decidirem com segurança</strong>.</span><span class="pitch-long">Transformo processos confusos em <strong>dashboards claros</strong> e rotinas organizadas, para que gestores enxerguem o que está acontecendo e <strong>decidam com segurança</strong>.</span></p>
     <div class="cta rise" style="animation-delay:.32s">
       <a class="btn btn-main" href="#contato">Vamos conversar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -246,6 +281,14 @@ p{margin:0}
     <div class="shadow-floor"></div>
     <div class="me rise" style="animation-delay:.15s"><img src="assets/carlos-porto-recorte.webp" width="760" height="1027" alt="Carlos Porto sorrindo, de braços cruzados, com moletom preto" fetchpriority="high"></div>
     <div class="orbit over" id="over"><svg aria-hidden="true"><path class="ring front" id="ringFront"/><path class="ring flow" id="ringFlow"/></svg></div>
+  </div>
+
+  <!-- Celular: depois da foto, Ver projetos à esquerda e WhatsApp em destaque à direita -->
+  <div class="m-actions">
+    <a class="link-proj" href="#projetos">Ver projetos
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="btn btn-wa" href="#TODO-whatsapp" aria-label="Falar comigo no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Fale comigo</a>
   </div>
 </main>
 
