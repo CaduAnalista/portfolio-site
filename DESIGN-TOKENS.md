@@ -3,55 +3,53 @@
 Identidade visual do site. Tudo o que é cor, fonte, raio, sombra e movimento sai daqui.
 Os mesmos valores estão como variáveis CSS no `:root` do `index.html`. Mudou aqui, muda lá.
 
-**Conceito:** vidro fosco claro (calma, clareza, organização) + energia de laranja vivo e azul elétrico (impacto, dados em movimento). Um toque gamer sutil: rótulos em fonte mono, "fases" e barra de progresso tipo XP.
+**Conceito:** vidro fosco claro (calma, clareza, organização) + tons de terra e floresta (solidez, crescimento, confiança). Um toque gamer sutil: rótulos em fonte mono, "fases" e barra de progresso tipo XP.
 
 ## Cores
 
-Paleta v2 (06/12/2026): menos rosa, mais laranja, azul, marrom e verde claro.
+Paleta v3 "Couro e Floresta" (escolhida pelo Carlos em 06/12/2026): tons fechados, marrom terra como cor principal e verde como destaque. Sem laranja, sem rosa, sem azul.
 
 ### Base (fundo e superfícies)
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#F5F3EE` | Fundo da página (branco gelo levemente quente) |
-| `--mist-sand` | `#F3DEC6` | Névoa areia no fundo |
-| `--mist-blue` | `#D3E2FF` | Névoa azul no fundo |
-| `--mist-mint` | `#D6F0DF` | Névoa verde claro no fundo |
+| `--bg` | `#F5F1EB` | Fundo da página (off-white) |
+| `--mist-sand` | `#E9DAC6` | Névoa areia no fundo |
+| `--mist-sage` | `#D3E0D2` | Névoa sálvia (verde claro acinzentado) no fundo |
+| `--mist-latte` | `#E6DACB` | Névoa café com leite no fundo |
 | `--glass` | `rgba(255,255,255,.55)` | Header e superfícies de vidro |
 | `--glass-strong` | `rgba(255,255,255,.8)` | Botões secundários, ícones das redes |
 | `--glass-line` | `rgba(255,255,255,.9)` | Borda clara do vidro |
-| `--line` | `#E6E1D8` | Divisórias |
+| `--line` | `#E4DBCF` | Divisórias |
 
 ### Texto
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--ink` | `#12182F` | Texto principal (azul marinho quase preto) |
-| `--ink-2` | `#3B4160` | Texto secundário |
-| `--muted` | `#67708C` | Legendas |
+| `--ink` | `#3A2618` | Texto principal (marrom escuro) |
+| `--ink-2` | `#5A4434` | Texto secundário |
+| `--muted` | `#7D6A5B` | Legendas |
 
-### Destaque
+### Marca
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--orange` | `#FF6A1A` | Laranja vivo: botão principal, setas, brilhos |
-| `--orange-text` | `#C2410C` | Laranja para texto pequeno em fundo claro |
-| `--amber` | `#F5A524` | Âmbar, ponte entre laranja e verde |
-| `--brown` | `#7A4A2A` | Marrom: rótulos mono, etiquetas, monograma |
-| `--green` | `#7ED9A0` | Verde claro: brilhos, orbes, detalhes |
-| `--green-text` | `#15803D` | Verde para texto |
-| `--blue` | `#2F6BFF` | Azul elétrico |
-| `--blue-text` | `#1D4ED8` | Azul para texto (cargo digitando) |
-| `--grad` | `linear-gradient(100deg, #FF6A1A 0%, #F5A524 38%, #5CC8A0 68%, #2F6BFF 100%)` | Gradiente da marca: sobrenome "Porto", anel do ciclo, palavras em destaque |
-| `--grad-warm` | `linear-gradient(135deg, #FF6A1A, #7A4A2A)` | Laranja → marrom: monograma CP, números das fases, hover das redes |
+| `--brown` | `#7A4E2D` | **Principal.** Marrom couro: botão principal, monograma, rótulos mono, etiquetas |
+| `--brown-dark` | `#3A2618` | Marrom escuro de apoio |
+| `--brown-soft` | `#A88463` | Marrom claro para brilhos de fundo |
+| `--green` | `#2F5D46` | **Destaque.** Verde floresta: cargo digitando, setas do ciclo, ponto do menu, foco |
+| `--green-soft` | `#6E9B7F` | Verde claro para orbes e brilhos |
+| `--olive` | `#5B5A36` | Meio-termo do gradiente |
+| `--grad` | `linear-gradient(100deg, #7A4E2D 0%, #5B5A36 50%, #2F5D46 100%)` | Sobrenome "Porto", anel do ciclo, palavras do ciclo na frente |
+| `--grad-warm` | `linear-gradient(135deg, #7A4E2D, #3A2618)` | Monograma CP, números das fases, hover das redes |
+| Botão principal | `linear-gradient(100deg, #7A4E2D, #5E3B22)` | "Vamos conversar" |
+| Status | `#3F8F5F` | Ponto "Disponível" |
 
-**Sem rosa.** O gradiente vai do laranja ao azul passando por âmbar e verde claro.
-
-**Regra de proporção:** 80% base clara, 15% texto marinho, 5% destaque. O foco da tela é a foto do Carlos; nada compete com ela (sem cartões flutuando em cima dele).
+**Regra de proporção:** 80% base clara, 15% texto marrom escuro, 5% marca. O foco da tela é a foto do Carlos; nada compete com ela (sem cartões flutuando em cima dele).
 
 ### Foto
 
-A foto é recortada, sem fundo e sem moldura (`assets/carlos-porto-recorte.webp`). Fica apoiada na base da tela, com sombra suave, brilho laranja/azul/verde atrás, piso em perspectiva e orbes de vidro.
+A foto é recortada, sem fundo e sem moldura (`assets/carlos-porto-recorte.webp`). Fica apoiada na base da tela, com sombra suave, brilho marrom e verde atrás, piso em perspectiva e orbes de vidro.
 
 ## Tipografia
 
