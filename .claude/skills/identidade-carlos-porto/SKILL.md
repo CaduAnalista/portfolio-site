@@ -11,7 +11,8 @@ Antes de mexer em qualquer coisa visual, leia `DESIGN-TOKENS.md` na raiz do repo
 
 - Nome no site: **Carlos Porto**. Não usar "Carlos Chames" nem outro nome.
 - Atua como **analista, desenvolvedor e gestor**.
-- Estuda Ciência de Dados e IA (2º período). Cursos de gestão de riscos, processos, gestão organizacional e mediação de conflitos.
+- Estuda Ciência de Dados e IA (2º período). Formação: Administração de Empresas (vai para a futura seção Sobre).
+- Cursos ainda em andamento ficam **fora do site** até serem concluídos.
 - Público principal: **gestores que querem dashboards** e processos organizados para decidir com segurança.
 - Tom: profissional e próximo, direto, sem jargão vazio. Português do Brasil.
 - Nunca inventar números, clientes, depoimentos ou resultados. Se faltar dado, use texto neutro e anote em `PENDENCIAS.md`.
