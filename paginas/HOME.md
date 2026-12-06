@@ -36,8 +36,8 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 
 1. Cabeçalho. Instagram, GitHub e LinkedIn ficam **dentro do menu sanduíche**.
 2. **Ferramentas em faixa** logo abaixo do cabeçalho, **paradas**: o visitante arrasta com o dedo para ver as outras.
-3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
-4. Foto menor (80% da área), um pouco acima do rodapé da tela, com o anel.
+3. "Olá, eu sou", **Carlos *Porto*** (sem o cargo digitando) e frase curta em CAIXA ALTA, ocupando toda a largura: "Organizo os processos da sua empresa e crio **dashboards** que mostram onde agir. **Menos achismo, mais decisão.**"
+4. Foto menor (80% da área), um pouco acima do rodapé da tela, com o anel. No celular o anel é um pouco menos inclinado e mais aberto, as etiquetas são menores, a da frente fica por cima das outras e cada fase some de leve ao passar pela lateral (onde passa de trás para a frente do Carlos), para não "pular" por cima do corpo.
 5. Depois da foto: botão **"Ver projetos →"** grande (60px de altura, contorno bronze, à esquerda) e **círculo verde só com o símbolo do WhatsApp** no canto inferior direito.
 
 No celular saem os botões "Vamos conversar" / "Ver projetos" do meio, as redes soltas e o "Disponível para novos projetos". No computador nada mudou.

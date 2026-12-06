@@ -50,7 +50,7 @@ Versão atual: v4 "Bronze e Floresta" (06/12/2026), escolhida pelo Carlos.
 | Papel | Fonte | Estilo |
 |---|---|---|
 | Títulos (`h1`, `h2`) | **Cormorant Garamond** 500 | h1 `clamp(48px, min(6.6vw, 12vh), 104px)`; destaque em itálico ("Porto") |
-| Palavras do anel | Cormorant Garamond 600 | 14.5px (11.5px no celular), CAIXA ALTA, espaçamento `.07em`, sempre com o degradê `--grad`; tamanho muda com a perspectiva (longe ~0.68×, perto ~1.32×) |
+| Palavras do anel | Cormorant Garamond 600 | 14.5px (10.5px no celular), CAIXA ALTA, espaçamento `.07em`, sempre com o degradê `--grad`; tamanho muda com a perspectiva (longe ~0.68×, perto ~1.32×) |
 | Texto | **Inter** 400/500/600 | 15–17.5px, altura de linha 1.6 |
 | Menu, botões, etiquetas | Inter 500/600 | 11.5–12.5px, CAIXA ALTA, espaçamento `.14em` |
 | Rótulos, cargo, números | **JetBrains Mono** 500 | 10.5–16px, CAIXA ALTA, espaçamento `.12–.2em` |

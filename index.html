@@ -170,7 +170,7 @@ p{margin:0}
   .copy{padding-block:clamp(16px,2.8vh,30px) 0}
   .hero h1{font-size:clamp(44px,min(13vw,8vh),72px)}
   .role{font-size:12.5px}
-  .pitch{font-size:13px;line-height:1.65;font-weight:500;letter-spacing:.06em;text-transform:uppercase;max-width:34ch}
+  .pitch{font-size:13px;line-height:1.65;font-weight:500;letter-spacing:.06em;text-transform:uppercase;max-width:none}
   .pitch strong{color:var(--bronze)}
   .status{display:none}
   .tech{margin-top:14px;gap:10px}
@@ -185,8 +185,8 @@ p{margin:0}
   .role{display:none}
   .me{height:80%;bottom:6%}
   .me img{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
-  .word{font-size:11.5px;letter-spacing:.05em;padding:3px 10px 3px 3px;gap:6px}
-  .word b{width:22px;height:22px;font-size:9.5px}
+  .word{font-size:10.5px;letter-spacing:.05em;padding:3px 9px 3px 3px;gap:5px}
+  .word b{width:20px;height:20px;font-size:9px}
 }
 @media (max-width:860px) and (max-height:600px){.pitch{display:none}}
 @media (max-width:420px){.brand small{display:none}}
@@ -298,17 +298,17 @@ const STAGES=["Diagnóstico","Estruturação","Construção","Implantação","Ev
 const scene=document.getElementById('scene');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const words=STAGES.map((t,k)=>{const d=document.createElement('div');d.className='word';d.innerHTML=`<b>${String(k+1).padStart(2,'0')}</b><span>${t}</span>`;scene.appendChild(d);return d});
-let W,H,cx,cy,rx,ry;const tilt=-.42; // anel na diagonal (sobe da esquerda para a direita)
+let W,H,cx,cy,rx,ry,mob=false,tilt=-.42; // anel na diagonal (sobe da esquerda para a direita); no celular um pouco menos inclinado
 function pt(a,rx_=rx,ry_=ry){const x=rx_*Math.cos(a),y=ry_*Math.sin(a);return[cx+x*Math.cos(tilt)-y*Math.sin(tilt),cy+x*Math.sin(tilt)+y*Math.cos(tilt)]}
 function arc(rx_,ry_,from,to){let d='';for(let i=0;i<=90;i++){const a=from+(to-from)*i/90,[x,y]=pt(a,rx_,ry_);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d}
 function layout(){
   W=scene.clientWidth;H=scene.clientHeight;
-  const mob=matchMedia('(max-width:860px)').matches;
+  mob=matchMedia('(max-width:860px)').matches;tilt=mob?-.3:-.42;
   // o anel encolhe até as palavras caberem na tela: elas andam em cima da linha do anel
   const half=Math.max(...words.map(w=>w.offsetWidth))/2*.9;
   const r=scene.getBoundingClientRect(),copy=document.querySelector('.copy').getBoundingClientRect();
   const room=Math.max(0,Math.min(innerWidth-r.right,mob?r.left:r.left-copy.right)-6); // pode usar a margem ao lado da cena
-  cx=W/2;cy=H*(mob?.5:.56);rx=Math.min(W*.6,H*.52,(cx+room-half)/Math.cos(tilt));ry=rx*.26;
+  cx=W/2;cy=H*(mob?.5:.56);rx=Math.min(W*.6,H*.52,(cx+room-half)/Math.cos(tilt));ry=rx*(mob?.34:.26); // no celular o anel é um pouco mais "aberto" para as palavras não se atropelarem
   document.getElementById('ringBack').setAttribute('d',arc(rx,ry,Math.PI,2*Math.PI));
   document.getElementById('ringOuter').setAttribute('d',arc(rx*1.1,ry*1.15,0,2*Math.PI));
   document.getElementById('ringFront').setAttribute('d',arc(rx,ry,0,Math.PI));
@@ -328,7 +328,12 @@ function frame(now){
     const {x,y,f}=place(w,base+k*2*Math.PI/STAGES.length);
     const d=2*f-1,s=.9/(1-.32*d); // perspectiva: longe = menor (~.68), perto = maior (~1.32)
     w.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)})`;
-    w.style.opacity=(.35+.65*f).toFixed(3);
+    let op=.35+.65*f;
+    if(mob){ // celular: o anel é mais estreito que o corpo, então a palavra some de leve ao passar pela lateral (onde troca de frente para trás)
+      const e=Math.min(1,Math.abs(d)/.42);op*=.08+.92*e*e*(3-2*e);
+      w.style.zIndex=d>0?5+Math.round(d*4):(d>-.5?2:1); // a mais da frente fica por cima das outras
+    }
+    w.style.opacity=op.toFixed(3);
     w.style.filter=f<.45?`blur(${((.45-f)*2.6).toFixed(2)}px) brightness(${(.7+.3*f/.45).toFixed(2)})`:'none';
   });
   if(!still)requestAnimationFrame(frame);
