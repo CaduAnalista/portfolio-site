@@ -95,8 +95,12 @@ p{margin:0}
 .social a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--bronze);border:1px solid var(--line-strong);transition:transform var(--t-fast) var(--ease),color var(--t-fast),border-color var(--t-fast),background var(--t-fast)}
 .social a svg{width:16px;height:16px}
 .social a:hover{transform:translateY(-2px);color:var(--ink);border-color:var(--bronze);background:rgba(196,144,101,.1)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(16px,2.8vh,26px)}
-.tags span{font:500 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 13px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.tech{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:clamp(18px,3vh,28px)}
+.tech>.mono{flex:none;color:var(--bronze);font-size:10.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 var(--f-body);color:var(--ink-2);padding:8px 14px;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:rgba(255,255,255,.02);transition:border-color var(--t-fast),color var(--t-fast)}
+.tags li:hover{border-color:var(--bronze);color:var(--ink)}
+.tags li i{width:6px;height:6px;border-radius:50%;background:var(--green-text);box-shadow:0 0 8px rgba(140,192,160,.7)}
 
 /* ===== CENA 3D ===== */
 .scene{position:relative;align-self:stretch;height:100%;min-height:0}
@@ -130,8 +134,8 @@ p{margin:0}
 @keyframes riseMe{to{opacity:1;transform:translate(-50%,0)}}
 
 /* telas mais baixas: enxuga */
-@media (max-height:760px) and (min-width:861px){.tags{display:none}}
-@media (max-height:640px) and (min-width:861px){.pitch{display:none}}
+@media (max-height:700px) and (min-width:861px){.pitch{display:none}}
+@media (max-height:560px) and (min-width:861px){.tech{display:none}}
 
 /* tablet e celular: texto em cima, você embaixo, tudo numa tela */
 @media (max-width:1080px){.nav a{padding:10px 8px;font-size:11px;letter-spacing:.1em}}
@@ -148,7 +152,12 @@ p{margin:0}
   .hero h1{font-size:clamp(44px,min(13vw,8vh),72px)}
   .role{font-size:12.5px}
   .pitch{font-size:15px}
-  .tags,.status{display:none}
+  .status{display:none}
+  .tech{margin-top:14px;gap:10px}
+  .tech>.mono{display:none}
+  .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .tags::-webkit-scrollbar{display:none}
+  .tags li{flex:none;font-size:12px;padding:7px 12px}
   .cta{gap:10px}
   .cta .btn{flex:1 1 0;min-height:44px;padding:0 12px;font-size:11.5px}
   .meta{margin-top:clamp(12px,2vh,18px)}
@@ -206,6 +215,12 @@ p{margin:0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       </a>
     </div>
+    <div class="tech rise" style="animation-delay:.36s">
+      <span class="mono">Ferramentas</span>
+      <ul class="tags" aria-label="Ferramentas que uso">
+        <li><i aria-hidden="true"></i>Power BI</li><li>Excel Avançado</li><li>Python</li><li>Análise de Dados</li><li>HTML e CSS</li><li>Pacote Office</li><li>Bitrix</li><li>RD Station</li>
+      </ul>
+    </div>
     <div class="meta rise" style="animation-delay:.4s">
       <!-- CONTATO: links provisórios, trocar quando o Carlos enviar (ver PENDENCIAS.md) -->
       <div class="social">
@@ -216,7 +231,6 @@ p{margin:0}
       </div>
       <p class="status"><i aria-hidden="true"></i>Disponível para novos projetos</p>
     </div>
-    <div class="tags rise" style="animation-delay:.48s" aria-label="Formação e foco"><span>Ciência de Dados e IA</span><span>Gestão de Riscos</span><span>Processos</span><span>Gestão Organizacional</span><span>Mediação de Conflitos</span></div>
   </div>
 
   <div class="scene" id="scene" aria-label="Metodologia em 5 fases: Diagnóstico, Estruturação, Construção, Implantação e Evolução">
