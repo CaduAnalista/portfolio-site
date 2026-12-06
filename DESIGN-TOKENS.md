@@ -37,7 +37,7 @@ Paleta v3 "Couro e Floresta" (escolhida pelo Carlos em 06/12/2026): tons fechado
 | `--brown` | `#7A4E2D` | **Principal.** Marrom couro: botão principal, monograma, rótulos mono, etiquetas |
 | `--brown-dark` | `#3A2618` | Marrom escuro de apoio |
 | `--brown-soft` | `#A88463` | Marrom claro para brilhos de fundo |
-| `--green` | `#2F5D46` | **Destaque.** Verde floresta: cargo digitando, setas do ciclo, ponto do menu, foco |
+| `--green` | `#2F5D46` | **Destaque.** Verde floresta: cargo digitando, brilho do anel, ponto do menu, foco |
 | `--green-soft` | `#6E9B7F` | Verde claro para orbes e brilhos |
 | `--olive` | `#5B5A36` | Meio-termo do gradiente |
 | `--grad` | `linear-gradient(100deg, #7A4E2D 0%, #5B5A36 50%, #2F5D46 100%)` | Sobrenome "Porto", anel do ciclo, palavras do ciclo na frente |
@@ -91,7 +91,7 @@ Header + hero ocupam exatamente uma tela (`100svh`), sem rolagem. Em telas baixa
 
 ## Metodologia (ciclo 3D ao redor do Carlos)
 
-Um anel inclinado em 3D gira na altura do meio do corpo: a metade de trás passa atrás da foto e a metade da frente passa na frente, com setas mostrando que é um ciclo. As fases giram no anel (volta completa em ~33s):
+Um anel inclinado em 3D gira na altura do meio do corpo: a metade de trás passa atrás da foto e a metade da frente passa na frente. As fases giram no anel (volta completa em ~33s):
 
 1. **Diagnóstico**: mapeamento, identificação, avaliação, indicadores
 2. **Estruturação**: processos, riscos, prioridades, plano
