@@ -1,17 +1,13 @@
-# Site do Carlos: pendências
+# Site do Carlos Porto: pendências
 
-Atualizado em 05/12/2026.
+Atualizado em 06/12/2026.
 
-- [ ] **Links de contato.** Hoje estão provisórios. Troque no bloco `CONTATO` do `index.html`:
-  - WhatsApp (DDI + DDD + número, só dígitos)
-  - LinkedIn
+- [ ] **Links das redes (hero).** Hoje estão provisórios (`#TODO-...`). Troque no bloco `CONTATO` do `index.html`:
+  - WhatsApp (DDI + DDD + número, só dígitos, vira `https://wa.me/55...`)
   - Instagram
-  - E-mail
-- [ ] **Níveis da ficha de habilidades (de 1 a 10).** Os valores atuais são estimativas. Troque na lista `skills` do `index.html`:
-  - Análise de dados
-  - Gestão de processos
-  - Gestão de riscos
-  - Desenvolvimento web
-  - Mediação de conflitos
-  - Ciência de dados e IA
-- [ ] **Publicar o site em um domínio.** Decidir onde publicar (Vercel, GitHub Pages ou domínio próprio). Nada será criado ou publicado sem o OK do Carlos.
+  - LinkedIn
+  - GitHub já aponta para github.com/CaduAnalista
+- [ ] **Etapas da metodologia.** Estruturação, Construção, Implantação e Evolução foram propostas; confirmar nomes e sub-itens.
+- [ ] **Gradiente.** Hoje passa por rosa no meio (laranja → rosa → azul). Confirmar ou trocar por laranja → azul direto.
+- [ ] **Próximas seções** (Sobre, Serviços, Metodologia, Projetos, Contato): uma por vez, depois do OK no header + hero.
+- [ ] **Versão antiga** guardada em `versoes/v1.html` só como referência.
