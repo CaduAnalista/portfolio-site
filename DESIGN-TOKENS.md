@@ -14,7 +14,12 @@ Versão atual: v4 "Bronze e Floresta" (06/12/2026), escolhida pelo Carlos.
 | Token | Valor | Uso |
 |---|---|---|
 | `--bg` | `#130F0C` | Fundo da página (quase preto, quente) |
-| `--bg-2` | `#1B1511` | Superfícies um pouco mais claras (seções futuras) |
+| `--bg-2` | `#1B1511` | Superfícies um pouco mais claras |
+| `--sand` / `--sand-2` | `#D9C0A2` / `#E6D3BC` | **Telas claras** (marrom bem claro): Projetos, Sobre e rodapé |
+| Ritmo das telas | escura → clara → escura → clara → escura → clara | Hero escuro, Projetos clara, Metodologia escura, Sobre clara, Contato escura, rodapé claro |
+| Passagens entre telas | degradê com curva suave (11 pontos, *smoothstep*): escuro → `#D9C0A2` em 200px no topo das telas claras; `#E6D3BC` → escuro em 240px no topo das telas escuras | Nas duas direções, sem linha na emenda; a primeira tela clara começa transparente para emendar com o fundo do hero |
+| Títulos das seções | rótulo mono 13.5px, espaçamento `.24em`, traço de 44px; `h2` `clamp(46px, 5.6vw, 84px)` (contato até 92px) | Títulos em destaque |
+| Texto nas telas claras | tinta `#22170F`, secundário `#45332A`, apagado `#5E4838`, bronze `#7E5232`, verde `#2F5D46` | Contraste AA sobre o marrom claro; degradê do título `#7E5232 → #2F5D46`. Cartões de projeto continuam escuros por cima |
 | Brilho de fundo | `radial-gradient(… rgba(120,78,42,.28) …)` | Luz quente do lado da foto |
 | Vinheta | `inset 0 0 180px rgba(0,0,0,.65)` | Escurece as bordas da tela |
 | Linhas diagonais | `rgba(201,154,106,.035)` a cada 120px | Textura sutil |
@@ -82,7 +87,7 @@ Com `prefers-reduced-motion`, tudo para e o conteúdo fica estático.
 
 ## Layout do topo
 
-Header + hero ocupam exatamente uma tela (`100svh`), sem rolagem. Header sem caixa: só uma linha fina embaixo. Em telas baixas somem primeiro as etiquetas e depois o parágrafo. No celular o texto fica em cima e o Carlos embaixo.
+Header + ferramentas + hero ocupam exatamente a primeira tela (`.screen`, `100svh`); as seções seguintes aparecem rolando abaixo, entrando de leve ao surgir na tela. Header sem caixa: só uma linha fina embaixo. Em telas baixas somem primeiro as etiquetas e depois o parágrafo. No celular o texto fica em cima e o Carlos embaixo.
 
 ## Metodologia (anel na diagonal)
 

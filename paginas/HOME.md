@@ -11,12 +11,24 @@ Repositório: github.com/CaduAnalista/portfolio-site. Pasta no PC do Carlos: `C:
 |---|---|---|
 | 1 | Cabeçalho | ✅ Pronto e aprovado (06/12/2026) |
 | 2 | Hero | ✅ Pronto e aprovado (06/12/2026) |
-| 3 | Seção 1 | ⏳ A definir com o Carlos |
-| 4 | Seção 2 | ⏳ A definir com o Carlos |
-| 5 | CTA | ⏳ A definir |
-| 6 | Footer | ⏳ A definir |
+| 3 | Seção 1: Projetos (`#projetos`) | 🟡 Montada com 3 exemplos ilustrativos (marcados "Exemplo"), aguardando projetos reais |
+| 4 | Seção 2: Metodologia (`#metodo`) | 🟡 Montada, aguardando OK |
+| 5 | Sobre (`#sobre`) | 🟡 Montada, aguardando OK |
+| 6 | CTA (`#contato`) | 🟡 Montada, aguardando OK |
+| 7 | Footer | 🟡 Montado, aguardando OK |
 
-Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:100svh;overflow:hidden}`). **Quando as seções entrarem, essa trava precisa sair**: o hero continua ocupando uma tela cheia (`min-height:100svh`) e o resto rola abaixo.
+A trava de rolagem saiu: header + ferramentas + hero ficam dentro de `.screen` (exatamente uma tela) e as seções rolam abaixo.
+
+## Seções abaixo do hero
+
+- **Ritmo escuro / claro (pedido do Carlos):** cabeçalho + hero escuros → **Projetos clara** → **Metodologia escura** → **Sobre clara** → **Contato escura** → **rodapé claro**. Cada tela clara nasce escura e clareia em degradê até um marrom bem claro (`#D9C0A2` → `#E6D3BC`), com texto escuro; cada tela escura nasce clara e escurece em degradê. As duas passagens são suaves, sem linha na emenda. Títulos das seções maiores e margem do topo menor. Cada seção entra de leve (sobe e aparece) ao chegar na tela.
+- **WhatsApp flutuante:** círculo verde com o símbolo do WhatsApp fixo no canto inferior direito. Só aparece depois que cabeçalho + hero saem da tela (para não poluir a primeira tela) e continua lá enquanto a página rola; some de novo ao voltar ao topo.
+- **Voltar ao topo / Início:** levam ao topo da primeira tela (cabeçalho + hero), não só ao hero.
+- **Projetos:** "O que eu *entrego*". 3 cartões **de exemplo** (etiqueta verde "Exemplo" e aviso no texto de que são ilustrativos): Painel de metas e vendas (barras + linha subindo), Processo organizado de ponta a ponta (fluxo com ponto andando), Relatórios que se montam sozinhos (planilhas virando relatório). Sem números, clientes ou resultados. Trocar pelos reais quando o Carlos tiver.
+- **Metodologia:** "Do diagnóstico à *evolução*". Lista das 5 fases (mesmas do anel, com sub-itens) + gráfico ilustrativo animado: linha em degradê se desenha, barras sobem e "respiram", e a fase ativa acende no gráfico e na lista a cada 2,6s (passar o mouse ou tocar escolhe a fase).
+- **Sobre:** "Gestão e dados *no mesmo lugar*". Texto com formação (Administração), curso (Ciência de Dados e IA) e foco em gestores, mais 3 cartões: Formação, Cursando, Atuação.
+- **CTA:** "Vamos organizar a *sua gestão*?" com "Chamar no WhatsApp" e "Enviar e-mail".
+- **Rodapé:** logo, frase, navegação, contatos (WhatsApp, e-mail carlosdatascience21@gmail.com, Instagram, LinkedIn, GitHub), © 2026 e "Voltar ao topo". O número do WhatsApp não aparece escrito, só no link.
 
 ## Cabeçalho (pronto)
 
@@ -28,7 +40,7 @@ Hoje header + hero ocupam exatamente uma tela, sem rolagem (`html,body{height:10
 ## Hero (pronto)
 
 - Esquerda: "OLÁ, EU SOU", **Carlos *Porto*** (serifa, "Porto" em itálico com degradê bronze → verde), cargo digitando (Analista de Dados / Desenvolvedor / Gestor de Processos), frase para gestores, botões "Vamos conversar" (bronze) e "Ver projetos" (contorno).
-- **Ferramentas** (computador): faixa logo abaixo da linha do cabeçalho, da largura da linha, com o rótulo "FERRAMENTAS" à esquerda (some entre 861 e 1180px) e as etiquetas distribuídas até a ponta. Saíram de baixo dos botões. Lista: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
+- **Ferramentas** (computador): faixa logo abaixo da linha do cabeçalho, da largura da linha, com o rótulo "FERRAMENTAS" à esquerda (some entre 861 e 1180px) e as etiquetas distribuídas até a ponta, **pequenas e discretas** (10.5px, texto apagado, contorno fino), porque não são o texto principal. Saíram de baixo dos botões. Lista: Power BI (ponto verde), Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station.
 - Redes (WhatsApp, Instagram, GitHub, LinkedIn) em círculos. O "Disponível para novos projetos" saiu (pedido do Carlos).
 - Direita: foto recortada (`assets/carlos-porto-recorte.webp`), brilho dourado atrás, anel 3D na diagonal atravessando o Carlos com as 5 fases da metodologia girando (Diagnóstico, Estruturação, Construção, Implantação, Evolução). Sem setas, sem esferas, sem cartões. As fases ficam em CAIXA ALTA, andam em cima da linha do anel (o anel se ajusta ao tamanho da tela para elas caberem) e crescem quando vêm para a frente e diminuem quando vão para trás, com o degradê bronze → verde o tempo todo.
 

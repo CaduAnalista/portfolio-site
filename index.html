@@ -24,10 +24,11 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh;overflow-x:clip}
-/* Uma tela só: header + hero cabem no viewport, sem rolagem */
-@media (min-height:540px){html,body{height:100svh;overflow:hidden}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth}
+/* primeira tela: cabeçalho + ferramentas + hero ocupam exatamente uma tela; o resto rola abaixo */
+.screen{display:flex;flex-direction:column;min-height:100svh}
+@media (min-height:540px){.screen{height:100svh}}
 a{color:inherit}
 img,svg{display:block}
 h1,h2,h3{font-family:var(--f-serif);font-weight:500;letter-spacing:-.01em;line-height:.95;margin:0}
@@ -113,10 +114,13 @@ p{margin:0}
   .ticker-track{width:100%;align-items:center;gap:20px}
   .ticker-label{display:block;flex:none;color:var(--bronze);font-size:10.5px}
   .ticker .tags{flex:1;justify-content:space-between;gap:8px;padding:0}
-  .ticker .tags li{font-size:12.5px;padding:7px 14px}
+  .ticker .tags li{font-size:10.5px;padding:4px 10px;gap:6px;color:var(--muted);border-color:var(--line)} /* discretas: não são o texto principal */
+  .ticker .tags li i{width:5px;height:5px}
+  .ticker{padding-top:10px}
+  .ticker-label{font-size:9.5px}
   .hero .tech{display:none}
 }
-@media (min-width:861px) and (max-width:1180px){.ticker-label{display:none}.ticker .tags li{font-size:11.5px;padding:6px 10px}}
+@media (min-width:861px) and (max-width:1180px){.ticker-label{display:none}.ticker .tags li{font-size:10px;padding:4px 8px}}
 .btn-wa{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;flex:none;color:#EAF4EE;background:var(--green);border-color:rgba(140,192,160,.55);box-shadow:0 10px 28px -12px rgba(140,192,160,.55)}
 .btn-wa svg{width:26px;height:26px}
 .btn-wa:hover{border-color:var(--green-text)}
@@ -148,6 +152,161 @@ p{margin:0}
 .orbit.over{z-index:4}
 .word.back{z-index:1}.word.front{z-index:5}
 .shadow-floor{left:50%;bottom:-3%;width:64%;height:10%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);z-index:2}
+
+
+/* ===== SEÇÕES (abaixo do hero) ===== */
+/* ritmo das telas: escura (hero) → clara (Projetos) → escura (Metodologia) → clara (Sobre) → escura (Contato) → clara (rodapé).
+   Cada tela clara nasce escura e clareia em degradê até um marrom bem claro. */
+:root{--dark:#130F0C;--sand:#D9C0A2;--sand-2:#E6D3BC}
+.sec{position:relative;padding:clamp(80px,11vw,150px) 0 clamp(72px,9vw,120px)}
+/* degradês com curva suave (sem faixas nem linha na emenda) */
+.light{background:linear-gradient(180deg,rgb(19,15,12) 0px,rgb(25,20,16) 20px,rgb(40,33,28) 40px,rgb(62,53,44) 60px,rgb(89,77,65) 80px,rgb(118,104,87) 100px,rgb(147,130,109) 120px,rgb(174,154,130) 140px,rgb(196,174,146) 160px,rgb(211,187,158) 180px,rgb(217,192,162) 200px,var(--sand-2) 100%)}
+.sec-proj.light{background:linear-gradient(180deg,transparent 0,rgb(19,15,12) 40px,rgb(19,15,12) 40px,rgb(25,20,16) 60px,rgb(40,33,28) 80px,rgb(62,53,44) 100px,rgb(89,77,65) 120px,rgb(118,104,87) 140px,rgb(147,130,109) 160px,rgb(174,154,130) 180px,rgb(196,174,146) 200px,rgb(211,187,158) 220px,rgb(217,192,162) 240px,var(--sand-2) 100%)} /* emenda com o fundo do hero */
+.sec.dark{background:linear-gradient(180deg,rgb(230,211,188) 0px,rgb(224,206,183) 24px,rgb(208,191,170) 48px,rgb(184,169,150) 72px,rgb(156,142,126) 96px,rgb(124,113,100) 120px,rgb(93,84,74) 144px,rgb(65,57,50) 168px,rgb(41,35,30) 192px,rgb(25,20,17) 216px,rgb(19,15,12) 240px,var(--dark) 100%)}
+.sec-cta.dark{background:radial-gradient(ellipse 60% 60% at 50% 62%,rgba(196,144,101,.14),transparent 70%),linear-gradient(180deg,rgb(230,211,188) 0px,rgb(224,206,183) 24px,rgb(208,191,170) 48px,rgb(184,169,150) 72px,rgb(156,142,126) 96px,rgb(124,113,100) 120px,rgb(93,84,74) 144px,rgb(65,57,50) 168px,rgb(41,35,30) 192px,rgb(25,20,17) 216px,rgb(19,15,12) 240px,var(--dark) 100%)}
+.sec.light{padding-top:clamp(140px,12vw,180px)}
+.sec:not(.sec-proj),.foot{margin-top:-1px} /* sobrepõe 1px: evita a linha fina na emenda quando a altura cai em fração de pixel */
+.sec.dark{padding-top:clamp(170px,14vw,210px)}
+.foot{padding:clamp(150px,12vw,180px) 0 28px}
+/* textos nas telas claras: tinta escura, bronze e verde mais fechados (contraste AA) */
+.light{--ink:#22170F;--ink-2:#45332A;--muted:#5E4838;--bronze:#7E5232;--line:rgba(70,45,25,.2);--line-strong:rgba(70,45,25,.38);--green-text:#2F5D46;color:var(--ink)}
+.light .grad-text{background:linear-gradient(100deg,#7E5232,#5E6B48 60%,#2F5D46);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light .mark{color:var(--bronze)}
+/* cartões de projeto continuam escuros (parecem telas de painel) sobre o fundo claro */
+.light .proj{--ink:#F1E6D6;--ink-2:#CDBFAE;--muted:#9C8B78;--bronze:#C49065;--line:rgba(201,154,106,.18);--line-strong:rgba(201,154,106,.38);--green-text:#8CC0A0;color:var(--ink);background:linear-gradient(180deg,#1E1712,#15100D);border-color:rgba(70,45,25,.35);box-shadow:0 30px 60px -30px rgba(40,25,15,.6)}
+.light .facts div{background:rgba(255,255,255,.28)}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;color:var(--bronze);font-size:13.5px;letter-spacing:.24em;font-weight:600}
+.eyebrow::before{content:"";width:44px;height:1.5px;background:var(--bronze)}
+.sec h2{font-size:clamp(46px,5.6vw,84px);margin-top:14px;line-height:1}
+.sec h2 em{font-style:italic;padding-right:.06em}
+.sec-head{max-width:820px}
+.sec-lead{margin-top:18px;color:var(--ink-2);font-size:clamp(15px,1.2vw,17px);max-width:56ch}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* Projetos */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.proj{position:relative;display:flex;flex-direction:column;padding:16px 16px 26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0));transition:border-color var(--t-fast),transform .5s var(--ease)}
+.proj:hover{border-color:var(--line-strong);transform:translateY(-4px)}
+.proj:nth-child(2){transition-delay:.08s}.proj:nth-child(3){transition-delay:.16s}
+.proj h3{font-size:clamp(24px,2vw,30px);margin:22px 8px 0;line-height:1.05}
+.proj p{margin:12px 8px 0;color:var(--ink-2);font-size:15px}
+.tag-ex{position:absolute;top:28px;right:28px;z-index:2;font-size:9.5px;color:var(--green-text);padding:5px 9px;border:1px solid rgba(140,192,160,.35);border-radius:999px;background:rgba(19,15,12,.7)}
+.mini-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:18px 8px 0;padding:0}
+.mini-tags li{font:500 11px/1 var(--f-body);color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+.mock{position:relative;height:200px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,rgba(196,144,101,.14),transparent 60%),#15100D;border:1px solid rgba(201,154,106,.1)}
+.mock .lbl{position:absolute;font:500 9px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* 1: barras + linha */
+.m-bars{position:absolute;left:22px;right:22px;bottom:26px;top:44px;display:flex;align-items:flex-end;gap:9px}
+.m-bars i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#C49065,rgba(196,144,101,.18));transform-origin:bottom;animation:grow 4.8s var(--ease) infinite alternate;animation-delay:calc(var(--d) * .12s)}
+.m-bars i.g{background:linear-gradient(180deg,#8CC0A0,rgba(140,192,160,.15))}
+@keyframes grow{0%{transform:scaleY(.35)}60%,100%{transform:scaleY(1)}}
+.m-line{position:absolute;inset:44px 22px 26px}
+.m-line path{fill:none;stroke:#F1E6D6;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 4.8s var(--ease) infinite alternate;opacity:.85}
+@keyframes draw{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+/* 2: fluxo do processo */
+.m-flow{position:absolute;left:24px;right:24px;top:50%;height:2px;background:linear-gradient(90deg,var(--bronze),var(--green-text));opacity:.5}
+.m-node{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;background:#1B1511;border:1px solid var(--line-strong);font:500 10px var(--f-mono);color:var(--bronze);animation:nodeOn 6s infinite;animation-delay:calc(var(--d) * 1.2s)}
+@keyframes nodeOn{0%,8%{border-color:var(--line-strong);box-shadow:none;color:var(--bronze)}14%,30%{border-color:var(--green-text);box-shadow:0 0 18px rgba(140,192,160,.4);color:var(--green-text)}40%,100%{border-color:var(--line-strong);box-shadow:none;color:var(--bronze)}}
+.m-dot{position:absolute;top:50%;left:24px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#F6E2C2;box-shadow:0 0 12px rgba(246,226,194,.8);animation:travel 6s linear infinite}
+@keyframes travel{from{left:24px}to{left:calc(100% - 24px)}}
+.m-flow-lbl{bottom:24px}
+/* 3: planilhas viram relatório */
+.m-sheets{position:absolute;left:22px;top:34px;bottom:34px;width:38%;display:flex;flex-direction:column;justify-content:space-between}
+.m-sheet{height:34px;border-radius:8px;border:1px solid var(--line);padding:8px 9px;display:flex;flex-direction:column;gap:5px;animation:sheet 5s var(--ease) infinite;animation-delay:calc(var(--d) * .35s)}
+.m-sheet i{height:3px;border-radius:2px;background:rgba(205,191,174,.35)}
+.m-sheet i:last-child{width:60%}
+@keyframes sheet{0%,10%{transform:none;opacity:1}40%,55%{transform:translateX(26px);opacity:.15}75%,100%{transform:none;opacity:1}}
+.m-report{position:absolute;right:22px;top:34px;bottom:34px;width:44%;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.02);display:grid;place-items:center}
+.m-donut{width:72px;height:72px;border-radius:50%;background:conic-gradient(#C49065 0 58%,#8CC0A0 58% 82%,rgba(255,255,255,.08) 82%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* Metodologia */
+.metodo-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.fases{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fase{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid transparent;cursor:pointer;transition:background var(--t-fast),border-color .4s var(--ease)}
+.fase b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--green);border:1px solid rgba(140,192,160,.5);font:500 11px var(--f-mono);color:#EAF4EE;transition:box-shadow .4s}
+.fase strong{display:block;font:600 19px/1.1 var(--f-serif);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);transition:color .4s}
+.fase span{display:block;margin-top:5px;font-size:14px;color:var(--muted)}
+.fase.on{background:rgba(255,255,255,.03);border-color:var(--line-strong)}
+.fase.on strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fase.on b{box-shadow:0 0 0 5px rgba(140,192,160,.12),0 0 18px rgba(140,192,160,.35)}
+.fase:focus-visible{outline-offset:-2px}
+.chart{margin:0;padding:clamp(16px,2vw,26px);border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 80% 0%,rgba(196,144,101,.12),transparent 60%),rgba(0,0,0,.18)}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart figcaption{margin-top:10px;font-size:10px;color:var(--muted)}
+.c-grid line{stroke:rgba(201,154,106,.1);stroke-dasharray:3 6}
+.c-bar{fill:url(#cBar);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.2s var(--ease);transition-delay:calc(var(--d) * .14s + .3s)}
+.chart.in .c-bar{transform:scaleY(1);animation:breathe2 5s ease-in-out infinite alternate;animation-delay:calc(var(--d) * .7s + 1.8s)}
+@keyframes breathe2{to{transform:scaleY(.9)}}
+.c-area{fill:url(#cArea);opacity:0;transition:opacity 1.4s ease .9s}
+.chart.in .c-area{opacity:1}
+.c-line{fill:none;stroke:url(#cLine);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .4s;filter:drop-shadow(0 0 6px rgba(214,160,104,.4))}
+.chart.in .c-line{stroke-dashoffset:0}
+.c-pt{fill:#1B1511;stroke:var(--bronze);stroke-width:2;transition:r .4s var(--ease),fill .4s,stroke .4s}
+.c-pt.on{fill:var(--green-text);stroke:#EAF4EE}
+.c-guide{stroke:rgba(140,192,160,.45);stroke-dasharray:2 5;transition:transform .7s var(--ease)}
+.c-halo{fill:rgba(140,192,160,.18);transition:transform .7s var(--ease);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.9}100%{opacity:.2}}
+.c-x{font:500 10px var(--f-mono);letter-spacing:.12em;fill:var(--muted);text-anchor:middle;text-transform:uppercase;transition:fill .4s}
+.c-x.on{fill:var(--green-text)}
+
+/* Sobre */
+.sobre{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.sobre-txt p{color:var(--ink-2);font-size:clamp(15.5px,1.25vw,18px)}
+.sobre-txt p+p{margin-top:16px}
+.sobre-txt strong{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 0}
+.facts div{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.facts dt{font:500 9.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.facts dd{margin:10px 0 0;font:500 19px/1.15 var(--f-serif);color:var(--ink)}
+
+/* CTA */
+.cta-box{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cta-box .eyebrow::after{content:"";width:44px;height:1.5px;background:var(--bronze)}
+.cta-box h2{font-size:clamp(48px,6vw,92px)}
+.cta-box p{margin-top:18px;color:var(--ink-2);font-size:clamp(15px,1.3vw,18px);max-width:46ch}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.cta-actions .btn-wa{width:auto;height:auto;min-height:52px;padding:0 26px;border-radius:999px;gap:10px}
+.cta-actions .btn-wa svg{width:18px;height:18px}
+
+/* Footer */
+.foot-in{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:clamp(28px,4vw,64px)}
+.foot-brand p{margin-top:16px;color:var(--muted);font-size:14px;max-width:34ch}
+.foot h4{margin:0 0 14px;font:500 10px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.foot-nav{display:flex;flex-direction:column;gap:10px}
+.foot-nav a,.foot-contact a{text-decoration:none;color:var(--ink-2);font-size:14.5px;transition:color var(--t-fast)}
+.foot-nav a:hover,.foot-contact a:hover{color:var(--bronze)}
+.foot-contact{display:flex;flex-direction:column;gap:10px}
+.foot-contact a{display:inline-flex;align-items:center;gap:10px;word-break:break-all}
+.foot-contact svg{width:15px;height:15px;flex:none;color:var(--bronze)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--line);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot-bottom a{color:var(--muted);text-decoration:none}
+.foot-bottom a:hover{color:var(--bronze)}
+
+@media (max-width:980px){
+  .proj-grid{grid-template-columns:1fr;max-width:560px}
+  .metodo-body,.sobre{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .facts{grid-template-columns:1fr}
+  .fase{padding:12px 10px;gap:12px}
+  .fase strong{font-size:16px}
+  .c-x{font-size:13px}
+  .foot-in{grid-template-columns:1fr}
+  .cta-actions{flex-direction:column;align-self:stretch}
+  .cta-actions .btn{width:100%}
+  .mock{height:180px}
+}
+
+/* WhatsApp flutuante: só aparece depois que a primeira tela (cabeçalho + hero) sai de vista */
+.wa-float{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#EAF4EE;background:var(--green);border:1px solid rgba(140,192,160,.55);box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 0 rgba(140,192,160,.4);opacity:0;visibility:hidden;transform:translateY(24px) scale(.7);transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s linear .55s,box-shadow var(--t-fast)}
+.wa-float svg{width:28px;height:28px}
+.wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s,box-shadow var(--t-fast);animation:waPing 3s ease-out 1s infinite}
+.wa-float:hover{transform:translateY(-3px);border-color:var(--green-text)}
+@keyframes waPing{0%{box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 0 rgba(140,192,160,.45)}70%,100%{box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 14px rgba(140,192,160,0)}}
 
 /* entrada */
 .rise{opacity:0;transform:translateY(16px);animation:rise var(--t-med) var(--ease) forwards}
@@ -220,11 +379,14 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}.me.rise{transform:translateX(-50%)}
   .dust i{opacity:.5}
+  .reveal{opacity:1;transform:none}.c-bar{transform:none}.c-area{opacity:1}.c-line{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
+<div class="screen" id="inicio">
 
 <!-- ===== HEADER ===== -->
 <header class="top shell" id="top">
@@ -245,9 +407,9 @@ p{margin:0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
     <div class="social menu-social" aria-label="Redes sociais">
-      <a href="#TODO-instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://github.com/CaduAnalista" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
-      <a href="#TODO-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
+      <a href="https://www.instagram.com/carlos_chames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://github.com/CaduAnalista?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/carlos-eduardo-387999329/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
     </div>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
   </div>
@@ -262,7 +424,7 @@ p{margin:0}
 </div>
 
 <!-- ===== HERO ===== -->
-<main class="hero shell" id="inicio" aria-labelledby="nome">
+<main class="hero shell" aria-labelledby="nome">
   <div class="copy">
     <span class="hello mono rise">Olá, eu sou</span>
     <h1 id="nome" class="rise" aria-label="Carlos Porto" style="animation-delay:.08s">Carlos <em class="grad-text">Porto</em></h1>
@@ -283,12 +445,12 @@ p{margin:0}
       </ul>
     </div>
     <div class="meta rise" style="animation-delay:.4s">
-      <!-- CONTATO: links provisórios, trocar quando o Carlos enviar (ver PENDENCIAS.md) -->
+      <!-- CONTATO: links das redes -->
       <div class="social">
-        <a href="#TODO-whatsapp" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
-        <a href="#TODO-instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://github.com/CaduAnalista" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
-        <a href="#TODO-linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
+        <a href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+        <a href="https://www.instagram.com/carlos_chames/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://github.com/CaduAnalista?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/carlos-eduardo-387999329/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg></a>
       </div>
     </div>
   </div>
@@ -313,9 +475,161 @@ p{margin:0}
     <a class="btn btn-ghost" href="#projetos">Ver projetos
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
-    <a class="btn btn-wa" href="#TODO-whatsapp" aria-label="Falar comigo no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+    <a class="btn btn-wa" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Falar comigo no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
   </div>
 </main>
+</div><!-- /.screen -->
+
+<!-- ===== SEÇÃO 1: PROJETOS (exemplos ilustrativos até os reais ficarem prontos) ===== -->
+<section class="sec sec-proj light" id="projetos" aria-labelledby="t-proj">
+  <div class="shell">
+    <header class="sec-head reveal">
+      <span class="eyebrow mono">Projetos</span>
+      <h2 id="t-proj">O que eu <em class="grad-text">entrego</em></h2>
+      <p class="sec-lead">Três tipos de trabalho que faço para gestores. São exemplos ilustrativos: os projetos reais entram aqui assim que estiverem prontos.</p>
+    </header>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="mock" aria-hidden="true">
+          <span class="lbl" style="left:22px;top:20px">Metas do mês</span>
+          <div class="m-bars"><i style="--h:38%;--d:0"></i><i style="--h:52%;--d:1"></i><i style="--h:46%;--d:2"></i><i style="--h:64%;--d:3"></i><i style="--h:58%;--d:4"></i><i style="--h:76%;--d:5"></i><i style="--h:88%;--d:6" class="g"></i></div>
+          <svg class="m-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M2 80 C18 70 26 60 38 62 S58 40 70 36 S88 18 98 10"/></svg>
+        </div>
+        <span class="tag-ex mono">Exemplo</span>
+        <h3>Painel de metas e vendas</h3>
+        <p>Metas, funil e resultado de cada equipe num só painel, atualizado sem copiar e colar planilha.</p>
+        <ul class="mini-tags"><li>Power BI</li><li>Excel Avançado</li><li>Análise de Dados</li></ul>
+      </article>
+      <article class="proj reveal">
+        <div class="mock" aria-hidden="true">
+          <span class="lbl" style="left:22px;top:20px">Fluxo do processo</span>
+          <div class="m-flow"></div>
+          <span class="m-node" style="left:calc(24px + (100% - 48px) * 0);--d:0">01</span>
+          <span class="m-node" style="left:calc(24px + (100% - 48px) * .333);--d:1">02</span>
+          <span class="m-node" style="left:calc(24px + (100% - 48px) * .667);--d:2">03</span>
+          <span class="m-node" style="left:calc(24px + (100% - 48px) * 1);--d:3">04</span>
+          <span class="m-dot"></span>
+          <span class="lbl m-flow-lbl" style="left:22px">Entrada</span><span class="lbl m-flow-lbl" style="right:22px">Entrega</span>
+        </div>
+        <span class="tag-ex mono">Exemplo</span>
+        <h3>Processo organizado de ponta a ponta</h3>
+        <p>Cada etapa com responsável, prazo e alerta. A equipe sabe o que fazer e o gestor vê onde está travando.</p>
+        <ul class="mini-tags"><li>Bitrix</li><li>RD Station</li><li>Pacote Office</li></ul>
+      </article>
+      <article class="proj reveal">
+        <div class="mock" aria-hidden="true">
+          <span class="lbl" style="left:22px;top:14px">Planilhas</span><span class="lbl" style="right:22px;top:14px">Relatório</span>
+          <div class="m-sheets"><div class="m-sheet" style="--d:0"><i></i><i></i></div><div class="m-sheet" style="--d:1"><i></i><i></i></div><div class="m-sheet" style="--d:2"><i></i><i></i></div></div>
+          <div class="m-report"><div class="m-donut"></div></div>
+        </div>
+        <span class="tag-ex mono">Exemplo</span>
+        <h3>Relatórios que se montam sozinhos</h3>
+        <p>Dados de várias planilhas juntados automaticamente num relatório pronto para a reunião.</p>
+        <ul class="mini-tags"><li>Python</li><li>Excel Avançado</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO 2: METODOLOGIA (mesmo ciclo do anel do hero) ===== -->
+<section class="sec sec-metodo dark" id="metodo" aria-labelledby="t-metodo">
+  <div class="shell">
+    <header class="sec-head reveal">
+      <span class="eyebrow mono">Metodologia</span>
+      <h2 id="t-metodo">Do diagnóstico à <em class="grad-text">evolução</em></h2>
+      <p class="sec-lead">As mesmas cinco fases que giram em volta de mim lá em cima. Cada volta do ciclo deixa a gestão mais clara e a decisão mais segura.</p>
+    </header>
+    <div class="metodo-body">
+      <ol class="fases reveal" aria-label="Fases da metodologia"><li class="fase on" data-i="0" tabindex="0"><b>01</b><div><strong>Diagnóstico</strong><span>Mapeamento, identificação, avaliação e indicadores</span></div></li><li class="fase" data-i="1" tabindex="0"><b>02</b><div><strong>Estruturação</strong><span>Processos, riscos, prioridades e plano</span></div></li><li class="fase" data-i="2" tabindex="0"><b>03</b><div><strong>Construção</strong><span>Dados, automação e dashboards</span></div></li><li class="fase" data-i="3" tabindex="0"><b>04</b><div><strong>Implantação</strong><span>Treinamento, rotina e gestão da mudança</span></div></li><li class="fase" data-i="4" tabindex="0"><b>05</b><div><strong>Evolução</strong><span>Monitoramento, KPIs e melhoria contínua</span></div></li></ol>
+      <figure class="chart reveal" id="chart">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Gráfico ilustrativo: a clareza para decidir cresce a cada fase, do diagnóstico à evolução">
+          <defs>
+            <linearGradient id="cLine" x1="0" x2="1"><stop offset="0" stop-color="#D9A877"/><stop offset=".5" stop-color="#B98A5E"/><stop offset="1" stop-color="#8CC0A0"/></linearGradient>
+            <linearGradient id="cArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C49065" stop-opacity=".28"/><stop offset="1" stop-color="#C49065" stop-opacity="0"/></linearGradient>
+            <linearGradient id="cBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC0A0" stop-opacity=".22"/><stop offset="1" stop-color="#2F5D46" stop-opacity=".04"/></linearGradient>
+          </defs>
+          <g class="c-grid"><line x1="20" x2="580" y1="60" y2="60"/><line x1="20" x2="580" y1="140" y2="140"/><line x1="20" x2="580" y1="220" y2="220"/><line x1="20" x2="580" y1="300" y2="300"/></g>
+          <rect class="c-bar" style="--d:0" x="38" y="280" width="44" height="20" rx="8"/><rect class="c-bar" style="--d:1" x="158" y="240" width="44" height="60" rx="8"/><rect class="c-bar" style="--d:2" x="278" y="186" width="44" height="114" rx="8"/><rect class="c-bar" style="--d:3" x="398" y="136" width="44" height="164" rx="8"/><rect class="c-bar" style="--d:4" x="518" y="92" width="44" height="208" rx="8"/>
+          <path class="c-area" d="M60 262 C120.0 262 120.0 222 180 222 C240.0 222 240.0 168 300 168 C360.0 168 360.0 118 420 118 C480.0 118 480.0 74 540 74 L540 300 L60 300 Z"/>
+          <line class="c-guide" id="cGuide" x1="0" x2="0" y1="40" y2="300"/>
+          <circle class="c-halo" id="cHalo" cx="0" cy="0" r="18"/>
+          <path class="c-line" pathLength="1" d="M60 262 C120.0 262 120.0 222 180 222 C240.0 222 240.0 168 300 168 C360.0 168 360.0 118 420 118 C480.0 118 480.0 74 540 74"/>
+          <circle class="c-pt" data-i="0" cx="60" cy="262" r="7"/><circle class="c-pt" data-i="1" cx="180" cy="222" r="7"/><circle class="c-pt" data-i="2" cx="300" cy="168" r="7"/><circle class="c-pt" data-i="3" cx="420" cy="118" r="7"/><circle class="c-pt" data-i="4" cx="540" cy="74" r="7"/>
+          <text class="c-x" data-i="0" x="60" y="330">01</text><text class="c-x" data-i="1" x="180" y="330">02</text><text class="c-x" data-i="2" x="300" y="330">03</text><text class="c-x" data-i="3" x="420" y="330">04</text><text class="c-x" data-i="4" x="540" y="330">05</text>
+        </svg>
+        <figcaption class="mono">Ilustrativo · clareza para decidir a cada fase</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="sec sec-sobre light" id="sobre" aria-labelledby="t-sobre">
+  <div class="shell sobre">
+    <header class="reveal">
+      <span class="eyebrow mono">Sobre</span>
+      <h2 id="t-sobre">Gestão e dados <em class="grad-text">no mesmo lugar</em></h2>
+    </header>
+    <div class="sobre-txt reveal">
+      <p>Sou <strong>Carlos Porto</strong>, analista, desenvolvedor e gestor. Venho da <strong>Administração de Empresas</strong> e hoje curso <strong>Ciência de Dados e IA</strong>.</p>
+      <p>Junto as duas coisas: entendo como uma empresa funciona por dentro e uso dados para mostrar o que está acontecendo. Meu foco são gestores que precisam de processos organizados, indicadores certos e dashboards claros para decidir com segurança.</p>
+      <dl class="facts">
+        <div><dt>Formação</dt><dd>Administração de Empresas</dd></div>
+        <div><dt>Cursando</dt><dd>Ciência de Dados e IA</dd></div>
+        <div><dt>Atuação</dt><dd>Analista · Dev · Gestor</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="sec sec-cta dark" id="contato" aria-labelledby="t-cta">
+  <div class="shell cta-box reveal">
+    <span class="eyebrow mono">Contato</span>
+    <h2 id="t-cta">Vamos organizar a <em class="grad-text">sua gestão</em>?</h2>
+    <p>Me conte como está hoje e o que você precisa enxergar. A gente conversa e encontra o melhor caminho.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" href="https://wa.me/5521980404025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Chamar no WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:carlosdatascience21@gmail.com">Enviar e-mail
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WhatsApp flutuante (aparece ao sair do hero) -->
+<a class="wa-float" id="waFloat" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Falar comigo no WhatsApp" title="Falar no WhatsApp" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot light">
+  <div class="shell">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="#inicio" aria-label="Carlos Porto, voltar ao início">
+          <span class="mark" aria-hidden="true">CP</span>
+          <span><b>Carlos Porto</b><small>Analista · Dev · Gestor</small></span>
+        </a>
+        <p>Processos organizados e dashboards claros para gestores decidirem com segurança.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Rodapé">
+        <h4>Navegação</h4>
+        <a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#metodo">Metodologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="foot-contact">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5521980404025" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp</a>
+        <a href="mailto:carlosdatascience21@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>carlosdatascience21@gmail.com</a>
+        <a href="https://www.instagram.com/carlos_chames/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a href="https://www.linkedin.com/in/carlos-eduardo-387999329/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4v-11Z"/></svg>LinkedIn</a>
+        <a href="https://github.com/CaduAnalista?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Carlos Porto</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
 
 <script>
 // Metodologia: ciclo 3D girando ao redor do Carlos, na altura do meio do corpo.
@@ -362,8 +676,10 @@ function frame(now){
     w.style.opacity=op.toFixed(3);
     w.style.filter=f<.45?`blur(${((.45-f)*2.6).toFixed(2)}px) brightness(${(.7+.3*f/.45).toFixed(2)})`:'none';
   });
-  if(!still)requestAnimationFrame(frame);
+  if(!still&&heroOn)requestAnimationFrame(frame);
 }
+let heroOn=true;
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!heroOn){heroOn=true;requestAnimationFrame(frame)}heroOn=v}).observe(scene);
 layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);requestAnimationFrame(frame);
 
 // Cargo digitando
@@ -400,6 +716,34 @@ if(!still&&matchMedia('(max-width:860px)').matches){
   }
   setTimeout(type,350);
 }
+
+// Seções: aparecem ao entrar na tela
+const io_=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io_.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>still?el.classList.add('in'):io_.observe(el));
+
+// Metodologia: o gráfico acende a fase ativa (troca sozinha; ao passar o mouse ou tocar, fica na escolhida)
+(()=>{
+  const PTS=[[60,262],[180,222],[300,168],[420,118],[540,74]];
+  const fases=[...document.querySelectorAll('.fase')],pts=[...document.querySelectorAll('.c-pt')],xs=[...document.querySelectorAll('.c-x')];
+  const guide=document.getElementById('cGuide'),halo=document.getElementById('cHalo'),chart=document.getElementById('chart');
+  let cur=0,hold=false,timer;
+  function setOn(i){cur=i;const [x,y]=PTS[i];
+    fases.forEach((f,k)=>f.classList.toggle('on',k===i));pts.forEach((p,k)=>{p.classList.toggle('on',k===i);p.setAttribute('r',k===i?9:7)});xs.forEach((t,k)=>t.classList.toggle('on',k===i));
+    guide.style.transform=`translateX(${x}px)`;halo.style.transform=`translate(${x}px,${y}px)`;}
+  function loop(){clearInterval(timer);if(!still)timer=setInterval(()=>{if(!hold)setOn((cur+1)%PTS.length)},2600)}
+  fases.forEach((f,k)=>{
+    f.addEventListener('mouseenter',()=>{hold=true;setOn(k)});f.addEventListener('mouseleave',()=>{hold=false;loop()});
+    f.addEventListener('focus',()=>{hold=true;setOn(k)});f.addEventListener('blur',()=>{hold=false;loop()});
+    f.addEventListener('click',()=>{setOn(k);loop()});
+  });
+  setOn(0);
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){chart.classList.add('in');loop()}else clearInterval(timer)},{threshold:.3}).observe(chart);
+})();
+
+// WhatsApp flutuante: aparece só quando cabeçalho + hero saem da tela
+(()=>{const wa=document.getElementById('waFloat');
+  new IntersectionObserver(es=>{const off=!es[0].isIntersecting;wa.classList.toggle('show',off);wa.tabIndex=off?0:-1;wa.setAttribute('aria-hidden',!off)},{threshold:0}).observe(document.querySelector('.screen'));
+})();
 
 // Menu mobile
 const top_=document.getElementById('top'),mb=top_.querySelector('.menu-btn');

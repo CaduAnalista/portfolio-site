@@ -2,13 +2,11 @@
 
 Atualizado em 06/12/2026.
 
-- [ ] **Links das redes (hero).** Hoje estão provisórios (`#TODO-...`). Troque no bloco `CONTATO` do `index.html`:
-  - WhatsApp (DDI + DDD + número, só dígitos, vira `https://wa.me/55...`)
-  - Instagram
-  - LinkedIn
-  - GitHub já aponta para github.com/CaduAnalista
+- [x] **Links das redes (hero e menu do celular).** Colocados em 06/12/2026: WhatsApp (wa.me/5521980404025), Instagram, GitHub (aba de repositórios) e LinkedIn. Abrem em nova aba.
 - [ ] **Etapas da metodologia.** Estruturação, Construção, Implantação e Evolução foram propostas; confirmar nomes e sub-itens.
 - [ ] **Ferramentas do hero.** Hoje: Power BI, Excel Avançado, Python, Análise de Dados, HTML e CSS, Pacote Office, Bitrix, RD Station. Acrescentar SQL quando o Carlos aprender. Cursos de gestão entram só depois de concluídos.
 - [ ] **Formação** (Administração de Empresas) entra na futura seção Sobre.
-- [ ] **Próximas seções** (Sobre, Serviços, Metodologia, Projetos, Contato): uma por vez.
+- [ ] **Projetos reais.** A seção Projetos da Home usa 3 exemplos ilustrativos (marcados "Exemplo"). Trocar pelos projetos reais quando o Carlos tiver.
+- [ ] **Menu "Serviços".** Ainda não tem seção própria (o link `#servicos` não leva a lugar nenhum). Decidir: criar seção ou apontar para Projetos.
+- [ ] **Páginas próprias** (Sobre, Serviços, Metodologia, Projetos, Contato): uma por vez, cada uma na sua conversa.
 - [ ] **Versão antiga** guardada em `versoes/v1.html` só como referência.
