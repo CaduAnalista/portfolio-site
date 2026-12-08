@@ -18,8 +18,9 @@ Versão atual: v4 "Bronze e Floresta" (06/12/2026), escolhida pelo Carlos.
 | `--sand` / `--sand-2` | `#D9C0A2` / `#E6D3BC` | **Telas claras** (marrom bem claro): Projetos, Sobre e rodapé |
 | Ritmo das telas | escura → clara → escura → clara → escura → clara | Hero escuro, Projetos clara, Metodologia escura, Sobre clara, Contato escura, rodapé claro |
 | Passagens entre telas | degradê com curva suave (11 pontos, *smoothstep*): escuro → `#D9C0A2` em 200px no topo das telas claras; `#E6D3BC` → escuro em 240px no topo das telas escuras | Nas duas direções, sem linha na emenda; a primeira tela clara começa transparente para emendar com o fundo do hero |
-| Títulos das seções | rótulo mono 13.5px, espaçamento `.24em`, traço de 44px; `h2` `clamp(46px, 5.6vw, 84px)` (contato até 92px) | Títulos em destaque |
-| Texto nas telas claras | tinta `#22170F`, secundário `#45332A`, apagado `#5E4838`, bronze `#7E5232`, verde `#2F5D46` | Contraste AA sobre o marrom claro; degradê do título `#7E5232 → #2F5D46`. Cartões de projeto continuam escuros por cima |
+| Títulos das seções | rótulo mono 13.5px (15px e peso 700 no computador), espaçamento `.24em`, traço de 44px; `h2` `clamp(46px, 5.6vw, 84px)` (contato até 92px); no computador `h2` peso 600, `clamp(56px, 6.2vw, 96px)` (contato até 104px) | Títulos marcantes |
+| Altura das seções (computador) | cada seção tem pelo menos uma tela (`min-height:100svh`), conteúdo centralizado na vertical, 300px acima (fora do degradê) e 110px abaixo | Conteúdo no meio da parte lisa, longe da emenda |
+| Texto nas telas claras | tinta `#1A110A`, secundário `#2E2017`, apagado `#3D2B1F`, bronze `#6B4224`, verde `#2F5D46`; texto corrido em peso 500 | Bem presente sobre o marrom claro (o Carlos achou o anterior apagado); degradê do título `#6B4224 → #24503A`. Cartões de projeto continuam escuros por cima |
 | Brilho de fundo | `radial-gradient(… rgba(120,78,42,.28) …)` | Luz quente do lado da foto |
 | Vinheta | `inset 0 0 180px rgba(0,0,0,.65)` | Escurece as bordas da tela |
 | Linhas diagonais | `rgba(201,154,106,.035)` a cada 120px | Textura sutil |

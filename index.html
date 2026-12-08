@@ -7,7 +7,7 @@
 <meta name="description" content="Carlos Porto: analista, desenvolvedor e gestor. Transformo processos confusos em dashboards claros para gestores decidirem com segurança.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/carlos-porto-recorte.webp" type="image/webp">
 <style>
 /* Tokens: ver DESIGN-TOKENS.md e .claude/skills/identidade-carlos-porto */
@@ -168,9 +168,19 @@ p{margin:0}
 .sec:not(.sec-proj),.foot{margin-top:-1px} /* sobrepõe 1px: evita a linha fina na emenda quando a altura cai em fração de pixel */
 .sec.dark{padding-top:clamp(170px,14vw,210px)}
 .foot{padding:clamp(150px,12vw,180px) 0 28px}
+/* Computador: cada seção ocupa pelo menos uma tela, com o conteúdo fora do degradê e no meio da parte lisa */
+@media (min-width:861px){
+  .sec,.sec.light,.sec.dark{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:300px;padding-bottom:110px}
+  .foot{padding-top:280px}
+  .sec h2{font-size:clamp(56px,6.2vw,96px);font-weight:600}
+  .cta-box h2{font-size:clamp(58px,6.6vw,104px)}
+  .sec h2 em{font-weight:600}
+  .eyebrow{font-size:15px;font-weight:700}
+  .sec-lead{font-size:18px;font-weight:500}
+}
 /* textos nas telas claras: tinta escura, bronze e verde mais fechados (contraste AA) */
-.light{--ink:#22170F;--ink-2:#45332A;--muted:#5E4838;--bronze:#7E5232;--line:rgba(70,45,25,.2);--line-strong:rgba(70,45,25,.38);--green-text:#2F5D46;color:var(--ink)}
-.light .grad-text{background:linear-gradient(100deg,#7E5232,#5E6B48 60%,#2F5D46);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light{--ink:#1A110A;--ink-2:#2E2017;--muted:#3D2B1F;--bronze:#6B4224;--line:rgba(70,45,25,.2);--line-strong:rgba(70,45,25,.38);--green-text:#2F5D46;color:var(--ink)}
+.light .grad-text{background:linear-gradient(100deg,#6B4224,#4E5C3B 60%,#24503A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .light .mark{color:var(--bronze)}
 /* cartões de projeto continuam escuros (parecem telas de painel) sobre o fundo claro */
 .light .proj{--ink:#F1E6D6;--ink-2:#CDBFAE;--muted:#9C8B78;--bronze:#C49065;--line:rgba(201,154,106,.18);--line-strong:rgba(201,154,106,.38);--green-text:#8CC0A0;color:var(--ink);background:linear-gradient(180deg,#1E1712,#15100D);border-color:rgba(70,45,25,.35);box-shadow:0 30px 60px -30px rgba(40,25,15,.6)}
@@ -183,6 +193,18 @@ p{margin:0}
 .sec-lead{margin-top:18px;color:var(--ink-2);font-size:clamp(15px,1.2vw,17px);max-width:56ch}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
+/* Entrada em cascata: rótulo, título e texto aparecem um depois do outro */
+.sec-head.reveal>*,.cta-box.reveal>*,.sobre-txt.reveal>*,.fases.reveal>li{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).reveal.in>*{opacity:1;transform:none}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(2){transition-delay:.12s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(3){transition-delay:.24s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(4){transition-delay:.36s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(5){transition-delay:.48s}
+/* Celular: título e conteúdo fora do degradê, no meio da parte lisa */
+@media (max-width:860px){
+  .sec,.sec.light,.sec.dark{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:270px;padding-bottom:90px}
+  .foot{padding-top:250px;padding-bottom:104px} /* o WhatsApp flutuante não cobre o "Voltar ao topo" */
+}
 
 /* Projetos */
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
@@ -283,6 +305,13 @@ p{margin:0}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--line);font:500 10.5px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .foot-bottom a{color:var(--muted);text-decoration:none}
 .foot-bottom a:hover{color:var(--bronze)}
+/* Telas claras: textos mais presentes (pedido do Carlos) */
+.light .sec-lead,.light .sobre-txt p{font-weight:500}
+.foot-brand p{font-size:15px;font-weight:500}
+.foot h4{font-size:11.5px;font-weight:700}
+.foot-nav a,.foot-contact a{font-size:15.5px;font-weight:500}
+.foot-bottom{font-size:11.5px;font-weight:600}
+@media (min-width:861px){.foot-bottom{padding-right:96px}} /* o "Voltar ao topo" fica livre do WhatsApp flutuante */
 
 @media (max-width:980px){
   .proj-grid{grid-template-columns:1fr;max-width:560px}
@@ -379,7 +408,7 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}.me.rise{transform:translateX(-50%)}
   .dust i{opacity:.5}
-  .reveal{opacity:1;transform:none}.c-bar{transform:none}.c-area{opacity:1}.c-line{stroke-dashoffset:0}
+  .reveal,.reveal>*,.fases>li{opacity:1;transform:none}.c-bar{transform:none}.c-area{opacity:1}.c-line{stroke-dashoffset:0}
   html{scroll-behavior:auto}
 }
 </style>
@@ -403,7 +432,7 @@ p{margin:0}
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn btn-main btn-top" href="#contato">Vamos conversar
+    <a class="btn btn-main btn-top" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Vamos conversar no WhatsApp">Vamos conversar
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
     </a>
     <div class="social menu-social" aria-label="Redes sociais">
@@ -431,7 +460,7 @@ p{margin:0}
     <p class="role rise" style="animation-delay:.16s" aria-live="polite"><span class="typed">Analista de Dados</span><span class="caret" aria-hidden="true"></span></p>
     <p class="pitch rise" style="animation-delay:.24s"><span class="pitch-short">Organizo os processos da sua empresa e crio <strong>dashboards</strong> que mostram onde agir. <strong>Menos achismo, mais decisão.</strong></span><span class="pitch-long">Transformo processos confusos em <strong>dashboards claros</strong> e rotinas organizadas, para que gestores enxerguem o que está acontecendo e <strong>decidam com segurança</strong>.</span></p>
     <div class="cta rise" style="animation-delay:.32s">
-      <a class="btn btn-main" href="#contato">Vamos conversar
+      <a class="btn btn-main" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Vamos conversar no WhatsApp">Vamos conversar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
       <a class="btn btn-ghost" href="#projetos">Ver projetos
