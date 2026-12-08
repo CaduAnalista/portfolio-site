@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(wa){ let off = false;
     const set = () => { const on = mq.matches || off; wa.classList.toggle('show', on); wa.tabIndex = on ? 0 : -1; wa.setAttribute('aria-hidden', !on) };
     if(hero) new IntersectionObserver(es => { off = !es[0].isIntersecting; set() }, {threshold:0}).observe(hero);
+    else { const chk = () => { off = scrollY > 420; set() }; addEventListener('scroll', chk, {passive:true}); chk() } // página sem topo escuro (artigo do blog)
     mq.addEventListener('change', set); set();
   }
 

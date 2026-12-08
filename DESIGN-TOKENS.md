@@ -111,3 +111,17 @@ O Carlos pediu mais cor e destaques fortes nessas duas páginas. Cada cartão re
 | `verde` | `#5FA37E` | `#8CC0A0` | idem |
 
 Palavras-chave grifadas com marca-texto suave (`.hl`). Estilos em `assets/paginas.css`.
+
+## Blog: tema "papel" (07/12/2026)
+
+Página clara para leitura longa (pedido do Carlos: "como um livro", cuidado com as cores). Só no blog.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--paper` | `#F3EADC` | fundo da página |
+| `--page` | `#FBF6EE` | a "folha" do texto |
+| `--ink` | `#2A1E15` | texto (contraste acima de 12:1 sobre a folha) |
+| `--ink-2` / `--muted` | `#45362A` / `#6E5A49` | textos secundários |
+| `--bronze` | `#8A5530` | capitular, ornamentos, links de navegação |
+| verde | `#2F5D46` | links dentro do texto, rótulo do capítulo |
+| Fonte de leitura | **Source Serif 4**, 20px / 1,8 (18,5px no celular), até ~66 caracteres por linha | texto corrido dos artigos |

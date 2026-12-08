@@ -361,7 +361,8 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
 @media (max-height:560px) and (min-width:861px){.tech{display:none}}
 
 /* tablet e celular: texto em cima, você embaixo, tudo numa tela */
-@media (max-width:1080px){.nav a{padding:10px 8px;font-size:11px;letter-spacing:.1em}}
+@media (max-width:1180px){.nav a{padding:10px 8px;font-size:11px;letter-spacing:.1em}}
+@media (min-width:861px) and (max-width:980px){.nav{gap:0}.nav a{padding:10px 5px;font-size:10.5px;letter-spacing:.06em}.brand small{display:none}}
 @media (max-width:860px){
   .menu-btn{display:grid}
   .nav,.top .btn-top{display:none}
@@ -375,7 +376,7 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
   @keyframes menuIn{from{clip-path:circle(0 at var(--mx,90%) var(--my,40px))}}
   .top.open .nav a,.top.open .menu-social,.top.open .btn-top{animation:itemIn .5s var(--ease) both}
   .top.open .nav a:nth-child(1){animation-delay:.18s}.top.open .nav a:nth-child(2){animation-delay:.23s}.top.open .nav a:nth-child(3){animation-delay:.28s}
-  .top.open .nav a:nth-child(4){animation-delay:.33s}.top.open .nav a:nth-child(5){animation-delay:.38s}.top.open .nav a:nth-child(6){animation-delay:.43s}
+  .top.open .nav a:nth-child(4){animation-delay:.33s}.top.open .nav a:nth-child(5){animation-delay:.38s}.top.open .nav a:nth-child(6){animation-delay:.43s}.top.open .nav a:nth-child(7){animation-delay:.48s}
   .top.open .menu-social{animation-delay:.5s}.top.open .btn-top{animation-delay:.56s}
   @keyframes itemIn{from{opacity:0;transform:translateX(18px)}}
   /* fechando: o círculo volta para o ícone */
@@ -444,6 +445,7 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
       <a href="servicos.html">Serviços</a>
       <a href="#metodo">Metodologia</a>
       <a href="portfolio.html">Projetos</a>
+      <a href="blog.html">Blog</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-main btn-top" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Vamos conversar no WhatsApp">Vamos conversar
@@ -662,7 +664,7 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
       </div>
       <nav class="foot-nav" aria-label="Rodapé">
         <h4>Navegação</h4>
-        <a href="#inicio">Início</a><a href="servicos.html">Serviços</a><a href="portfolio.html">Portfólio</a><a href="#metodo">Metodologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+        <a href="#inicio">Início</a><a href="servicos.html">Serviços</a><a href="portfolio.html">Portfólio</a><a href="blog.html">Blog</a><a href="#metodo">Metodologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
       </nav>
       <div class="foot-contact">
         <h4>Contato</h4>

@@ -16,3 +16,8 @@ Atualizado em 06/12/2026.
 - [ ] Trocar os 6 projetos de exemplo do `dados/portfolio.js` pelos reais (com print em `assets/portfolio/`).
 - [ ] Revisar textos e entregas dos 3 serviços em `dados/servicos.js`.
 - [ ] CLAUDE.md e a skill ainda citam só a Home e "Menu Serviços sem destino": atualizar pela conversa Portifólio-Base.
+
+## Blog (07/12/2026)
+
+- [ ] Trocar os 2 textos de exemplo (`blog/*.md` + `dados/blog.js`) pelos textos do Carlos.
+- [ ] CLAUDE.md e a skill: incluir o item "Blog" no menu, o tema "papel" e a fonte Source Serif 4 (conversa Portifólio-Base).
