@@ -10,3 +10,9 @@ Atualizado em 06/12/2026.
 - [ ] **Menu "Serviços".** Ainda não tem seção própria (o link `#servicos` não leva a lugar nenhum). Decidir: criar seção ou apontar para Projetos.
 - [ ] **Páginas próprias** (Sobre, Serviços, Metodologia, Projetos, Contato): uma por vez, cada uma na sua conversa.
 - [ ] **Versão antiga** guardada em `versoes/v1.html` só como referência.
+
+## Páginas Serviços e Portfólio (07/12/2026)
+
+- [ ] Trocar os 6 projetos de exemplo do `dados/portfolio.js` pelos reais (com print em `assets/portfolio/`).
+- [ ] Revisar textos e entregas dos 3 serviços em `dados/servicos.js`.
+- [ ] CLAUDE.md e a skill ainda citam só a Home e "Menu Serviços sem destino": atualizar pela conversa Portifólio-Base.

@@ -165,6 +165,8 @@ p{margin:0}
 .sec.dark{background:linear-gradient(180deg,rgb(230,211,188) 0px,rgb(224,206,183) 24px,rgb(208,191,170) 48px,rgb(184,169,150) 72px,rgb(156,142,126) 96px,rgb(124,113,100) 120px,rgb(93,84,74) 144px,rgb(65,57,50) 168px,rgb(41,35,30) 192px,rgb(25,20,17) 216px,rgb(19,15,12) 240px,var(--dark) 100%)}
 .sec-cta.dark{background:radial-gradient(ellipse 60% 60% at 50% 62%,rgba(196,144,101,.14),transparent 70%),linear-gradient(180deg,rgb(230,211,188) 0px,rgb(224,206,183) 24px,rgb(208,191,170) 48px,rgb(184,169,150) 72px,rgb(156,142,126) 96px,rgb(124,113,100) 120px,rgb(93,84,74) 144px,rgb(65,57,50) 168px,rgb(41,35,30) 192px,rgb(25,20,17) 216px,rgb(19,15,12) 240px,var(--dark) 100%)}
 .sec.light{padding-top:clamp(140px,12vw,180px)}
+.sec{scroll-margin-top:-230px} /* links do menu pulam o degradê: o título chega perto do topo da tela */
+@media (max-width:860px){.sec{scroll-margin-top:-210px}}
 .sec:not(.sec-proj),.foot{margin-top:-1px} /* sobrepõe 1px: evita a linha fina na emenda quando a altura cai em fração de pixel */
 .sec.dark{padding-top:clamp(170px,14vw,210px)}
 .foot{padding:clamp(150px,12vw,180px) 0 28px}
@@ -246,6 +248,11 @@ p{margin:0}
 .m-report{position:absolute;right:22px;top:34px;bottom:34px;width:44%;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.02);display:grid;place-items:center}
 .m-donut{width:72px;height:72px;border-radius:50%;background:conic-gradient(#C49065 0 58%,#8CC0A0 58% 82%,rgba(255,255,255,.08) 82%);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%);mask:radial-gradient(circle,transparent 52%,#000 53%);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
+
+.proj-more{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(32px,4vw,52px)}
+.btn-dark{color:#F0C894;background:linear-gradient(100deg,#2A1D14,#1A130E);box-shadow:0 14px 30px -14px rgba(40,25,15,.8)}
+.btn-dark:hover{transform:translateY(-2px);color:#F6D9AE}
+@media (max-width:560px){.proj-more .btn{width:100%}}
 
 /* Metodologia */
 .metodo-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(36px,5vw,64px)}
@@ -434,9 +441,9 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
     <nav class="nav" aria-label="Principal">
       <a href="#inicio" aria-current="page">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
+      <a href="servicos.html">Serviços</a>
       <a href="#metodo">Metodologia</a>
-      <a href="#projetos">Projetos</a>
+      <a href="portfolio.html">Projetos</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-main btn-top" href="https://wa.me/5521980404025" target="_blank" rel="noopener" aria-label="Vamos conversar no WhatsApp">Vamos conversar
@@ -564,6 +571,12 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
         <ul class="mini-tags"><li>Python</li><li>Excel Avançado</li></ul>
       </article>
     </div>
+    <div class="proj-more reveal">
+      <a class="btn btn-dark" href="portfolio.html">Ver portfólio completo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="servicos.html">Ver serviços</a>
+    </div>
   </div>
 </section>
 
@@ -649,7 +662,7 @@ body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
       </div>
       <nav class="foot-nav" aria-label="Rodapé">
         <h4>Navegação</h4>
-        <a href="#inicio">Início</a><a href="#projetos">Projetos</a><a href="#metodo">Metodologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+        <a href="#inicio">Início</a><a href="servicos.html">Serviços</a><a href="portfolio.html">Portfólio</a><a href="#metodo">Metodologia</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
       </nav>
       <div class="foot-contact">
         <h4>Contato</h4>

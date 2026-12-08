@@ -99,3 +99,15 @@ Um anel inclinado na diagonal (sobe da esquerda para a direita) atravessa o Carl
 3. **Construção**: dados, automação, dashboards
 4. **Implantação**: treinamento, rotina, gestão da mudança
 5. **Evolução**: monitoramento, KPIs, melhoria contínua
+
+## Cores de destaque das páginas Serviços e Portfólio (07/12/2026)
+
+O Carlos pediu mais cor e destaques fortes nessas duas páginas. Cada cartão recebe uma cor de destaque, sempre dentro da paleta (nada de laranja vivo, azul, rosa ou lilás):
+
+| Nome | Cor | Clara | Uso |
+|---|---|---|---|
+| `bronze` | `#C9824F` | `#E0A06A` | faixa do cartão, ícone, botão preenchido, caixa "Você recebe" |
+| `ouro` | `#D9A877` | `#F0C894` | idem; selo "Mais procurado" / "Projeto em destaque" (dourado → verde) |
+| `verde` | `#5FA37E` | `#8CC0A0` | idem |
+
+Palavras-chave grifadas com marca-texto suave (`.hl`). Estilos em `assets/paginas.css`.
