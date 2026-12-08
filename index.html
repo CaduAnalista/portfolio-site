@@ -105,7 +105,7 @@ p{margin:0}
 .ticker{position:relative;z-index:2;flex:none;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 16px;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .ticker::-webkit-scrollbar{display:none}
 .ticker-track{display:flex;width:max-content}
-.ticker .tags{flex-wrap:nowrap;padding-right:8px}
+.ticker .tags{flex-wrap:nowrap;padding-right:56px} /* folga no fim: o último item sai de baixo do esfumaçado */
 .ticker .tags li{flex:none;font-size:12px;padding:6px 12px}
 .ticker-label{display:none}
 /* computador: ferramentas numa faixa logo abaixo da linha do cabeçalho, da largura da linha */
@@ -191,15 +191,19 @@ p{margin:0}
 .sec h2 em{font-style:italic;padding-right:.06em}
 .sec-head{max-width:820px}
 .sec-lead{margin-top:18px;color:var(--ink-2);font-size:clamp(15px,1.2vw,17px);max-width:56ch}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(48px);filter:blur(6px);transition:opacity 1.6s cubic-bezier(.16,1,.3,1),transform 1.8s cubic-bezier(.16,1,.3,1),filter 1.4s ease-out}
+.reveal.in{opacity:1;transform:none;filter:none}
+/* Cartões de projeto: entrada por animação (a transição deles fica livre para o efeito de passar o mouse) */
+@keyframes revealIn{from{opacity:0;transform:translateY(48px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.proj.reveal.in{animation:revealIn 1.8s cubic-bezier(.16,1,.3,1) backwards}
+.proj-grid>.reveal:nth-child(2){animation-delay:.2s}.proj-grid>.reveal:nth-child(3){animation-delay:.4s}
 /* Entrada em cascata: rótulo, título e texto aparecem um depois do outro */
-.sec-head.reveal>*,.cta-box.reveal>*,.sobre-txt.reveal>*,.fases.reveal>li{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sec-head.reveal>*,.cta-box.reveal>*,.sobre-txt.reveal>*,.fases.reveal>li{opacity:0;transform:translateY(24px);transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.5s cubic-bezier(.16,1,.3,1)}
 :is(.sec-head,.cta-box,.sobre-txt,.fases).reveal.in>*{opacity:1;transform:none}
-:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(2){transition-delay:.12s}
-:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(3){transition-delay:.24s}
-:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(4){transition-delay:.36s}
-:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(5){transition-delay:.48s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(2){transition-delay:.2s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(3){transition-delay:.4s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(4){transition-delay:.6s}
+:is(.sec-head,.cta-box,.sobre-txt,.fases).in>:nth-child(5){transition-delay:.8s}
 /* Celular: título e conteúdo fora do degradê, no meio da parte lisa */
 @media (max-width:860px){
   .sec,.sec.light,.sec.dark{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:270px;padding-bottom:90px}
@@ -333,6 +337,8 @@ p{margin:0}
 /* WhatsApp flutuante: só aparece depois que a primeira tela (cabeçalho + hero) sai de vista */
 .wa-float{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#EAF4EE;background:var(--green);border:1px solid rgba(140,192,160,.55);box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 0 rgba(140,192,160,.4);opacity:0;visibility:hidden;transform:translateY(24px) scale(.7);transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s linear .55s,box-shadow var(--t-fast)}
 .wa-float svg{width:28px;height:28px}
+@media (max-width:860px){.m-actions .btn-wa{display:none}.m-actions{padding-right:72px}.wa-float{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}} /* no celular o WhatsApp fixo da tela toma o lugar do círculo do hero */
+body:has(.top.open) .wa-float{opacity:0;visibility:hidden}
 .wa-float.show{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s,box-shadow var(--t-fast);animation:waPing 3s ease-out 1s infinite}
 .wa-float:hover{transform:translateY(-3px);border-color:var(--green-text)}
 @keyframes waPing{0%{box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 0 rgba(140,192,160,.45)}70%,100%{box-shadow:0 14px 34px -12px rgba(0,0,0,.6),0 0 0 14px rgba(140,192,160,0)}}
@@ -390,6 +396,7 @@ p{margin:0}
   .tech{margin-top:14px;gap:10px}
   .tech>.mono{display:none}
   .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .ticker .tags{overflow:visible;-webkit-mask-image:none;mask-image:none} /* a faixa já esfuma a borda; sem a segunda sombra em cima do RD Station */
   .tags::-webkit-scrollbar{display:none}
   .tags li{flex:none;font-size:12px;padding:7px 12px}
   .cta{gap:10px}
@@ -408,7 +415,7 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}.me.rise{transform:translateX(-50%)}
   .dust i{opacity:.5}
-  .reveal,.reveal>*,.fases>li{opacity:1;transform:none}.c-bar{transform:none}.c-area{opacity:1}.c-line{stroke-dashoffset:0}
+  .reveal,.reveal>*,.fases>li{opacity:1;transform:none;filter:none}.c-bar{transform:none}.c-area{opacity:1}.c-line{stroke-dashoffset:0}
   html{scroll-behavior:auto}
 }
 </style>
@@ -747,7 +754,7 @@ if(!still&&matchMedia('(max-width:860px)').matches){
 }
 
 // Seções: aparecem ao entrar na tela
-const io_=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io_.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+const io_=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io_.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>still?el.classList.add('in'):io_.observe(el));
 
 // Metodologia: o gráfico acende a fase ativa (troca sozinha; ao passar o mouse ou tocar, fica na escolhida)
@@ -770,8 +777,11 @@ document.querySelectorAll('.reveal').forEach(el=>still?el.classList.add('in'):io
 })();
 
 // WhatsApp flutuante: aparece só quando cabeçalho + hero saem da tela
-(()=>{const wa=document.getElementById('waFloat');
-  new IntersectionObserver(es=>{const off=!es[0].isIntersecting;wa.classList.toggle('show',off);wa.tabIndex=off?0:-1;wa.setAttribute('aria-hidden',!off)},{threshold:0}).observe(document.querySelector('.screen'));
+(()=>{const wa=document.getElementById('waFloat'),mq=matchMedia('(max-width:860px)');let off=false;
+  const set=()=>{const on=mq.matches||off;wa.classList.toggle('show',on);wa.tabIndex=on?0:-1;wa.setAttribute('aria-hidden',!on)};
+  // celular: sempre fixo na tela; computador: só depois do cabeçalho + hero
+  new IntersectionObserver(es=>{off=!es[0].isIntersecting;set()},{threshold:0}).observe(document.querySelector('.screen'));
+  mq.addEventListener('change',set);set();
 })();
 
 // Menu mobile
