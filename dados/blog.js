@@ -7,9 +7,10 @@
         arquivo  : caminho do .md (ex.: "blog/meu-texto.md")
         data     : "AAAA-MM-DD" (define a ordem e o número do capítulo)
         resumo   : 1 ou 2 frases (aparece no sumário e embaixo do título)
-        frase    : (opcional) uma frase de efeito para a capa do "livro aberto"
-        tags     : temas do texto (viram filtros no sumário)
-        capa     : (opcional) imagem no topo do texto, ex.: "blog/img/meu-texto.webp"
+        frase    : (opcional) uma frase de efeito (aparece no destaque do topo)
+        categoria: assunto principal (vira o menu "Categorias" da barra lateral), ex.: "Dados", "Gestão", "Processos", "Estudos"
+        tags     : palavras-chave do texto (aparecem em "Tags" e também filtram)
+        capa     : (opcional) imagem do texto, ex.: "blog/img/meu-texto.webp". Sem imagem, o site desenha uma capa.
         exemplo  : true só nos textos de exemplo; nos seus, false
         publicado: false esconde o texto sem apagar (rascunho)
    ===================================================================== */
@@ -21,7 +22,8 @@ window.BLOG = [
     data: "2026-12-07",
     resumo: "Medir tudo não ajuda ninguém. Um jeito simples de chegar aos poucos números que mostram se a empresa está no caminho.",
     frase: "Um bom indicador responde a uma pergunta que alguém precisa fazer toda semana.",
-    tags: ["Dados", "Gestão"],
+    categoria: "Dados",
+    tags: ["Indicadores", "Gestão", "Dashboards"],
     capa: "",
     exemplo: true,
     publicado: true
@@ -33,7 +35,8 @@ window.BLOG = [
     data: "2026-12-06",
     resumo: "Um espaço para registrar o que estou estudando sobre dados, gestão e processos, de um jeito simples de ler.",
     frase: "Aprender em voz alta ajuda quem escreve e quem lê.",
-    tags: ["Estudos"],
+    categoria: "Estudos",
+    tags: ["Aprendizado", "Dados"],
     capa: "",
     exemplo: true,
     publicado: true

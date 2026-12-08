@@ -119,9 +119,13 @@ Página clara para leitura longa (pedido do Carlos: "como um livro", cuidado com
 | Token | Valor | Uso |
 |---|---|---|
 | `--paper` | `#F3EADC` | fundo da página |
-| `--page` | `#FBF6EE` | a "folha" do texto |
+| `--page` | `#FBF6EE` | cabeçalho flutuante, fundos claros |
+| `--card` | `#FAF4EA` | cartões e quadros da barra lateral (borda `rgba(90,60,35,.14)`) |
 | `--ink` | `#2A1E15` | texto (contraste acima de 12:1 sobre a folha) |
 | `--ink-2` / `--muted` | `#45362A` / `#6E5A49` | textos secundários |
 | `--bronze` | `#8A5530` | capitular, ornamentos, links de navegação |
-| verde | `#2F5D46` | links dentro do texto, rótulo do capítulo |
-| Fonte de leitura | **Source Serif 4**, 20px / 1,8 (18,5px no celular), até ~66 caracteres por linha | texto corrido dos artigos |
+| verde | `#2F5D46` | links dentro do texto, rótulo "Mais recente", etiqueta "Exemplo" |
+| Capas desenhadas | degradês escuros bronze/verde (`#3A2A1E`→`#8A5530`, `#1F3A2C`→`#2F5D46`…) | capa dos textos sem imagem |
+| Fonte de leitura | **Source Serif 4**, 19px / 1,8 (18px no celular), até ~68 caracteres por linha | texto corrido dos artigos |
+
+Layout: duas colunas (conteúdo + barra lateral de 320px), uma coluna abaixo de 900px.

@@ -38,7 +38,7 @@ A trava de rolagem saiu: header + ferramentas + hero ficam dentro de `.screen` (
 - Sem caixa, só uma linha fina de bronze embaixo.
 - Logo: "CP" em serifa dentro de um círculo com contorno bronze e ponto verde; ao lado "CARLOS PORTO" e "ANALISTA · DEV · GESTOR".
 - Menu em caixa alta: Início, Sobre, Serviços, Metodologia, Projetos, Contato (âncoras ainda sem destino).
-- Botão "Vamos conversar" com contorno bronze. No celular vira menu sanduíche.
+- Sem botão "Vamos conversar" (saiu a pedido do Carlos em 07/12/2026); os itens do menu ficam alinhados à direita, longe da logo. O item da página atual fica com **fundo bronze bem clarinho** (pílula arredondada, no lugar do pontinho verde); na Home ele acompanha a seção que está na tela (Início, Metodologia, Sobre, Contato). No celular vira menu sanduíche. Vale para todas as páginas.
 
 ## Hero (pronto)
 
